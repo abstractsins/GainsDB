@@ -6,7 +6,10 @@ import prismaClientPkg from "@prisma/client";
 const { Prisma, PrismaClient } = prismaClientPkg;
 
 const appendOnly = process.env.SEED_APPEND_ONLY !== "false";
-const seedMonthsBack = Number.parseInt(process.env.SEED_MONTHS_BACK ?? "10", 10);
+const seedMonthsBack = Number.parseInt(
+  process.env.SEED_MONTHS_BACK ?? "10",
+  10,
+);
 const sessionsPerWeek = Number.parseInt(
   process.env.SEED_SESSIONS_PER_WEEK ?? "3",
   10,
@@ -81,7 +84,9 @@ async function upsertUsers() {
 
   const customUsernames = targetUsernames.filter(
     (username) =>
-      !DEFAULT_SEED_USER_PROFILES.some((profile) => profile.username === username),
+      !DEFAULT_SEED_USER_PROFILES.some(
+        (profile) => profile.username === username,
+      ),
   );
 
   for (const username of customUsernames) {
@@ -335,14 +340,20 @@ async function seed() {
   }
 
   console.log("Seed complete:");
-  console.log(`- Users seeded: ${seededUsers.map((user) => user.username).join(", ")}`);
+  console.log(
+    `- Users seeded: ${seededUsers.map((user) => user.username).join(", ")}`,
+  );
   console.log(`- Demo-style seed password: ${seedPassword}`);
   console.log(`- Mode: ${appendOnly ? "append-only" : "reset-window"}`);
-  console.log(`- Window: ${startDate.toISOString().slice(0, 10)} to ${endDate.toISOString().slice(0, 10)}`);
+  console.log(
+    `- Window: ${startDate.toISOString().slice(0, 10)} to ${endDate.toISOString().slice(0, 10)}`,
+  );
   console.log(`- Sessions/week target: ${sessionsPerWeek}`);
   console.log(`- Exercises: ${EXERCISE_NAMES.length}`);
   createdByUser.forEach((entry) => {
-    console.log(`- Workouts created for ${entry.username}: ${entry.createdCount}`);
+    console.log(
+      `- Workouts created for ${entry.username}: ${entry.createdCount}`,
+    );
   });
   console.log("- All seeded workout weights normalized to whole integers");
 }

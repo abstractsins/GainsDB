@@ -1,5 +1,15 @@
 .submitButton {
   background-color: var(--action-button-enabled);
+  padding: var(--padding-submit-button);
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: black;
+  border-radius: 10px;
+  font-weight: 600;
+  margin: 10px;
+  width: fit-content;
+  font-family: var(--oswald);
+  border: none;
 }
 
 .submitButton[aria-disabled="true"] {
@@ -36,5 +46,11 @@ button.submitButton:active {
   .submitButton {
     font-size: 1.25rem;
     font-weight: 500;
+  }
+}
+
+@media (max-width: 480px) {
+  .submitButton {
+    margin: 0 0 10px 0;
   }
 }

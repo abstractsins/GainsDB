@@ -1,0 +1,63 @@
+/* Extracted from global.css */
+.scope {
+}
+
+/** DASHBOARD */
+.scope :global(.dashboard-list.skeleton header.dashboard-card) {
+  min-height: 58px;
+}
+
+.scope :global(header.nav-header) {
+  background-color: var(--darkGray);
+  /* position: fixed; */
+  z-index: 1000;
+  color: whitesmoke;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.scope :global(header.mobile-nav-header) {
+  background-color: var(--darkGray);
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+  color: whitesmoke;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--padding-standard-2);
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.scope :global(div.dashboard-body) {
+  /* background-image: url("data:image/webp;base64,AAA...tiny..."); */
+  background-position: center;
+  transition: filter 300ms ease;
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* Styles for portrait mode */
+  .scope :global(div.dashboard-body) {
+    background-size: cover;
+    /* Example: Adjust background for portrait */
+    height: 100%;
+  }
+}
+
+.scope :global(ul.dashboard-list) {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.scope :global(li.dashboard-list) {
+  margin: 10px;
+  list-style: none;
+}
+
+.scope :global(#logged-workouts) {
+  font-size: 4.25rem;
+}

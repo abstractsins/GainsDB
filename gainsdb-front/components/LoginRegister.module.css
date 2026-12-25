@@ -201,6 +201,10 @@ li.registrationNoteItem {
     font-size: 1rem;
   }
 
+  .credentialField {
+    width: unset;
+  }
+
   li.registrationNoteItem,
   .credentialsPrompt,
   .fieldSubtitle {

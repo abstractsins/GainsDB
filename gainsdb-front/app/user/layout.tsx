@@ -116,16 +116,25 @@ export default function DashboardLayout({
   ) : (
     <LoadedProvider>
       <div className={styles.dashboardContainer}>
+        {isMobile && (
+          <div
+            className={`${styles.mobileBackdrop} ${isMenuActive ? styles.active : ""}`}
+            onClick={closeMenu}
+          />
+        )}
+
         {/* Sidebar */}
         <aside
           ref={menuRef}
           onBlur={closeMenu}
           className={`${isMobile ? styles.mobile : styles.fullView} ${isMenuActive ? styles.active : ""}`}
         >
-          <div className={styles.profileNook}>
-            <FaUser className={styles.userIcon} />
-            <span>Hi, {username}!</span>
-          </div>
+          {!isMobile && (
+            <div className={styles.profileNook}>
+              <FaUser className={styles.userIcon} />
+              <span>Hi, {username}!</span>
+            </div>
+          )}
 
           <h2 className={styles.asideHeader}>GainsDB</h2>
           <nav>

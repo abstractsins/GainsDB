@@ -1,9 +1,21 @@
 import express from "express";
+<<<<<<< HEAD
 import prismaClientPkg from "@prisma/client";
 import authMiddleware from "../middleware/authMiddleware.js";
 import prisma from "../src/prisma.js";
 
 const { Prisma } = prismaClientPkg;
+=======
+import * as PrismaClientPackage from "@prisma/client";
+import authMiddleware from "../middleware/authMiddleware.js";
+import prisma from "../src/prisma.js";
+
+const Prisma = PrismaClientPackage.Prisma ?? PrismaClientPackage.default?.Prisma;
+
+if (!Prisma) {
+  throw new Error("Unable to resolve Prisma from @prisma/client");
+}
+>>>>>>> dev
 
 const router = express.Router();
 
