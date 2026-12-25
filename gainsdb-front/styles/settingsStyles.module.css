@@ -1,0 +1,36 @@
+/* Extracted from global.css */
+.scope {}
+
+/** SETTINGS */
+.scope :global(#settings-page){
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+  position: relative;
+}
+
+.scope :global(div.settings-body){
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 50px;
+}
+
+.scope :global(div.settings-module){
+  margin: 20px 0;
+}
+
+.scope :global(div.settings-footer){
+  display: flex;
+  margin-top: auto;
+}
+
+.scope :global(div.settings-module-header h2){
+  text-transform: uppercase;
+  color: lightcyan;
+}
+
+.scope :global(span.app-signature){
+  font-size: 16pt;
+  font-family: monospace;
+}

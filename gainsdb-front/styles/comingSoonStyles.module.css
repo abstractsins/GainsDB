@@ -1,0 +1,253 @@
+/* Extracted from global.css */
+.scope {}
+
+/** Coming Soon */
+.scope :global(#coming-soon-page){
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+}
+
+.scope :global(.coming-soon-page-body){
+  display: flex;
+  width: 100%;
+  /* flex: 1; */
+}
+
+.scope :global(.coming-soon-module){
+  background-color: var(--darkGray);
+  width: 100%;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.scope :global(.coming-soon-module h2){
+  font-size: 18pt;
+  font-family: var(--oswald);
+  display: flex;
+  align-items: center;
+}
+
+.scope :global(.features-half){
+  width: 40%;
+}
+
+.scope :global(.features-half),
+.scope :global(.suggestions-half){
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  margin-right: 30px;
+}
+
+.scope :global(.coming-soon-module input),
+.scope :global(.coming-soon-module textarea){
+  margin: 10px;
+  padding: 10px;
+  border-radius: 10px;
+  color: black;
+}
+
+.scope :global(.coming-soon-module input.suggestion-name){
+  width: 230px;
+}
+
+.scope :global(.coming-soon-module textarea.suggestion-text){
+  height: 125px;
+  display: flex;
+  width: 100%;
+}
+
+.scope :global(.suggestions-half input.submit){
+  background-color: lightgray;
+  color: gray;
+  display: flex;
+  border-radius: 8px;
+  width: 100px;
+  height: 50px;
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 300ms ease;
+}
+
+.scope :global(.suggestions-half input.submit.valid){
+  background-color: lightgreen;
+  color: black;
+  cursor: pointer;
+}
+
+.scope :global(.suggestions-half input.submit.valid:hover){
+  background-color: lightseagreen;
+}
+
+.scope :global(.suggestions-half input.submit.valid:active){
+  background-color: seagreen;
+}
+
+.scope :global(input.clear-button){
+  background-color: lightblue;
+  color: Black;
+  display: flex;
+  cursor: pointer;
+  border-radius: 8px;
+  width: 100px;
+  height: 50px;
+  font-weight: 600;
+  text-align: center;
+  justify-content: center;
+}
+
+.scope :global(input.clear-button:hover :not(.inactive)){
+  background-color: lightskyblue;
+  transition: background-color 300ms ease;
+}
+
+.scope :global(input.clear-button:active :not(.inactive)){
+  background-color: rgb(67, 183, 230);
+  outline: none;
+}
+
+.scope :global(.suggestions-half form){
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.scope :global(.workout-card-details-body.core #cancel-button),
+.scope :global(.workout-card-details-body.cardio #cancel-button){
+  color: black;
+}
+
+.scope :global(.workout-card-details-body #cancel-button){
+  color: whitesmoke;
+}
+
+.scope :global(.suggestion-container){
+  background-color: var(--black);
+  /* background-color: rgb(17, 24, 39); */
+  display: flex;
+  flex-direction: column;
+  /* flex-wrap: wrap; */
+  width: 400px;
+  height: 170px;
+  margin: 5px 20px;
+  padding: 20px;
+  border-radius: 10px;
+  overflow: scroll;
+}
+
+.scope :global(ul.dashboard-list .suggestion-body p){
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px;
+}
+
+.scope :global(.suggestion-board-container){
+  position: relative;
+  /* background-color: red; */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0 30px;
+  height: 100%;
+  overflow: hidden;
+}
+
+.scope :global(.suggestion-board-container-header){
+  display: flex;
+  width: 100%;
+}
+
+.scope :global(.suggestion-board-container h3){
+  margin: 10px 0;
+}
+
+.scope :global(.suggestion-board-container .nav-button){
+  position: absolute;
+  font-size: 18pt;
+  top: 50%;
+  cursor: pointer;
+}
+
+.scope :global(.suggestion-board-container .nav-button:active){
+  color: gray;
+}
+
+.scope :global(.suggestion-board-container .nav-button#left){
+  /* left: 15px; */
+  left: 10px;
+}
+
+.scope :global(.suggestion-board-container .nav-button#right){
+  /* right: 15px; */
+  right: 10px;
+}
+
+.scope :global(.suggestion-board){
+  /* position: relative; */
+  /* border-radius: 10px; */
+  /* background-color: rebeccapurple; */
+  display: flex;
+  /* flex-direction: row-reverse; */
+  /* align-items: flex-start; */
+  overflow: scroll;
+  justify-content: space-evenly;
+  /* height: 100%; */
+  /* padding: 0 30px; */
+  width: 430px;
+}
+
+.scope :global(.suggestion-board-track){
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.scope :global(.suggestion-container .header){
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.scope :global(.suggestion-container .date){
+  font-size: 10pt;
+  color: lightgray;
+  font-style: italic;
+}
+
+.scope :global(.suggestion-container .username){
+  color: lightcyan;
+}
+
+.scope :global(.coming-soon-module#suggestions){
+  background-color: rgb(17, 24, 39);
+  width: 570px;
+  height: 570px;
+}
+
+/* 
+html {
+  overflow-y: scroll;
+  height: 100%;
+  -webkit-overflow-scrolling: touch;
+  overflow-scrolling: touch;
+}
+body {
+  overflow-y: visible;
+  position: relative;
+  height: unset;
+}
+html, body {
+  overflow-x: scroll;
+  margin: 0;
+} */
+
+.scope :global(*){
+  /* border: 1px solid red; */
+  /* color: whitesmoke; */
+}

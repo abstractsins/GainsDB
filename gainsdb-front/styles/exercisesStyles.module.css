@@ -1,0 +1,538 @@
+/* Extracted from global.css */
+.scope {}
+
+.scope :global(div.image-container-coming-soon){
+  display: flex;
+  justify-content: center;
+  margin: 0 30px;
+  padding: 0 30px;
+}
+
+.scope :global(span.coming-soon){
+  display: flex;
+  justify-content: center;
+  font-family: "Tourney";
+  margin: 50px;
+  font-size: 4rem;
+}
+
+.scope :global(.coming-soon-img){
+  border-radius: 20px;
+}
+
+.scope :global(.dashboard-link){
+  @apply text-[12pt] md:text-[12pt] lg:text-[14pt];
+}
+
+.scope :global(h1.page-header){
+  font-size: 28pt;
+  font-family: var(--oswald);
+}
+
+.scope :global(div.popup-footer){
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  /* height: 100px; */
+  height: 100%;
+}
+
+.scope :global(div.popup-header-container){
+  display: flex;
+  flex-direction: column;
+}
+
+.scope :global(div.popup-footer button){
+  font-size: 14pt;
+  border-radius: 10px;
+  width: 150px;
+  height: 75px;
+  font-weight: 600;
+}
+
+.scope :global(button#cancel-button){
+  color: whitesmoke;
+  font-size: 26pt;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.scope :global(button#cancel-button:hover){
+  background-color: #bb54a1;
+  /* padding: 5px; */
+  border-radius: 10px;
+  color: whitesmoke;
+}
+
+.scope :global(h2.popup-header){
+  font-family: var(--oswald);
+  font-size: 32pt;
+}
+
+.scope :global(.exe-tooltip){
+  background-color: lightgray;
+  color: black;
+  /* border: 3px solid black; */
+  border-radius: var(--border-radius-popup);
+  padding: 10px;
+}
+
+.scope :global(.exe-tooltip .intro){
+  color: darkblue;
+}
+
+.scope :global(.exercise-card .recharts-responsive-container){
+  padding: 15px 20px 15px 10px;
+  font-size: 10pt;
+}
+
+.scope :global(.chart-skeleton),
+.scope :global(.set-list-skeleton){
+  display: flex;
+  flex-direction: column;
+  /* background-color: var(--darkGray); */
+  /* background-color: rgb(68, 68, 68); */
+  height: 100%;
+  width: 100%;
+  border-radius: var(--border-radius-popup);
+  /* @apply animate-pulse; */
+  justify-content: space-evenly;
+}
+
+.scope :global(.exercise-card.skeleton){
+  background-color: var(--skeleton-gray);
+}
+
+.scope :global(.skeleton){
+  @apply animate-pulse;
+}
+
+.scope :global(.set-list-skeleton){
+}
+
+.scope :global(.skeleton-row){
+  border-radius: var(--border-radius-text-input);
+  height: 25px;
+  background-color: var(--lightGray2);
+  margin: var(--margin-standard-1);
+  /* border-bottom: 15px solid rgb(64, 64, 64); */
+  /* background-color: deeppink; */
+  @apply animate-pulse;
+}
+
+/** NEW SET */
+.scope :global(div.new-workout-form-container){
+  display: flex;
+  justify-content: center;
+}
+
+.scope :global(.form-xl-row#weight-reps){
+  display: flex;
+  justify-content: space-between;
+}
+
+.scope :global(.form-xl-row#footer){
+  display: flex;
+  justify-content: center;
+}
+
+.scope :global(input#input-weight){
+  width: 250px;
+}
+
+.scope :global(input#input-reps){
+  width: 125px;
+}
+
+.scope :global(div.form-xl-row){
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  margin: 20px 0;
+}
+
+@media (min-width: 1700px){
+  .scope :global(#new-set-form){
+    display: flex;
+    padding: 10px;
+    align-items: center;
+    max-width: 1600px;
+    flex-direction: column;
+  }
+
+  .scope :global(button.new-workout-button){
+    margin: 30px 15px;
+    /* font-size: 22pt; */
+  }
+
+  .scope :global(button.new-workout-button.active:hover){
+    border: 2px solid whitesmoke;
+  }
+
+  .scope :global(select.new-workout-field){
+    width: 100%;
+    /* font-size: 24pt; */
+    /* padding: 0 20px; */
+  }
+
+  .scope :global(div.form-xxl-row){
+    display: flex;
+    margin-bottom: 1rem;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .scope :global(input#input-weight){
+    width: 250px;
+    /* font-size: 26pt; */
+    /* padding: 0 30px; */
+  }
+
+  .scope :global(input#input-reps){
+    /* font-size: 26pt; */
+    /* padding: 0 20px; */
+    width: 200px;
+  }
+}
+
+/** Exercises Page */
+
+.scope :global(ul.exercises-ul.skeleton > li){
+  @apply animate-pulse;
+  background-color: var(--skeleton-gray);
+}
+
+.scope :global(div.exercises-legend){
+  margin: 5px 0;
+}
+
+.scope :global(div.exe-header .header-left){
+  margin-right: 20px;
+}
+
+.scope :global(.exe-header){
+  display: flex;
+  /* flex-direction: column; */
+  align-items: space-between;
+  height: 100px;
+}
+
+.scope :global(li.exercise-card){
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: var(--border-radius-popup);
+  width: 300px;
+  height: 200px;
+  margin: 15px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition:
+    border 300ms ease,
+    width 300ms ease,
+    height 300ms ease;
+}
+
+.scope :global(li.exercise-card.active){
+  width: 630px;
+  /* height: 330px; */
+  /* flex-direction: row; */
+  z-index: 10;
+}
+
+.scope :global(div.exe-card-top){
+  max-height: 164px;
+}
+
+.scope :global(div.exe-card-left){
+  width: 264px;
+}
+
+.scope :global(li.exercise-card.active.expand2){
+  height: 630px;
+}
+
+.scope :global(div.expanded-lvl-1){
+  background-color: var(--darkGray);
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 50%;
+  color: #fff;
+  padding: 10px;
+  border-radius: var(--border-radius-popup);
+  flex-wrap: wrap;
+  /* max-height: 100%; */
+  height: 100%;
+  font-size: 12pt;
+}
+
+.scope :global(div.workout-card-details-body.null){
+  margin: 0;
+  padding: 0;
+  max-height: unset;
+}
+
+.scope :global(div.workout-card-details-body.null ul){
+  max-height: unset;
+}
+
+.scope :global(div.expanded-lvl-1 ul){
+}
+
+.scope :global(div.expanded-lvl-1 li){
+  width: fit-content;
+}
+
+.scope :global(div.lvl-1-exe-data){
+}
+
+.scope :global(div.lvl-1-exe-data span){
+  letter-spacing: 1.25;
+}
+
+.scope :global(.exercise-placeholder){
+  position: fixed;
+  visibility: hidden;
+  border-radius: var(--border-radius-popup);
+  width: 300px;
+  margin: 15px;
+  height: 150px;
+  transition: all 0.3s ease-in-out;
+}
+
+.scope :global(.hidden-placeholder.expanded){
+  z-index: 5;
+}
+
+.scope :global(.exercise-card:hover){
+  border: 3px solid whitesmoke;
+}
+
+.scope :global(.exercise-card:active){
+  /* border: 3px solid gray; */
+  /* background-color: whitesmoke; */
+  /* color: black; */
+}
+
+.scope :global(.exercise-card.active:hover){
+  border-color: transparent;
+}
+
+.scope :global(.exercises-ul){
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.scope :global(h2.exercise-list){
+  font-size: 28pt;
+  font-family: var(--oswald);
+  line-height: 1.25;
+}
+
+.scope :global(div.exe-card-left){
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.scope :global(input.exe-search){
+  border-radius: 7px;
+  color: var(--foreground);
+  max-height: 60px;
+}
+
+.scope :global(div.exercises-legend){
+  display: flex;
+  max-width: 900px;
+  min-width: 600px;
+  justify-content: space-around;
+  margin: 15px 0;
+}
+
+.scope :global(div.exercises-legend-filter){
+  display: flex;
+  padding: 5px 15px;
+  cursor: pointer;
+  align-items: center;
+  font-size: 1rem;
+}
+
+.scope :global(div.exercises-legend-filter:hover){
+  /* text-decoration: overline; */
+  border-radius: 8px;
+  background-color: rgb(56, 56, 56);
+}
+
+.scope :global(div.exercises-legend-filter:active),
+.scope :global(div.exercises-legend-filter.active){
+  border-radius: 8px;
+  background-color: darkgray;
+  color: black;
+}
+
+.scope :global(div.exercises-legend-square){
+  background-color: whitesmoke;
+  border-radius: 4px;
+  height: 20px;
+  width: 20px;
+  margin: 5px;
+}
+
+.scope :global(h2.new-exercise-button-header){
+  font-size: 32pt;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  font-family: "Tourney";
+}
+
+.scope :global(li.upper-body),
+.scope :global(div#upper-body-square){
+  background-color: #00af54;
+}
+
+.scope :global(li.lower-body),
+.scope :global(div#lower-body-square){
+  background-color: #007cbe;
+}
+
+.scope :global(li.core),
+.scope :global(div#core-square){
+  background-color: #ffd639;
+}
+
+.scope :global(li.cardio),
+.scope :global(div#cardio-square){
+  background-color: #ffa3af;
+  color: var(--foreground);
+}
+
+.scope :global(li.other),
+.scope :global(div#other-square){
+  background-color: #712f79;
+  color: whitesmoke;
+}
+
+.scope :global(div#all-square){
+  /* background-color: rgb(10,10,10); */
+  /* border: 1px solid whitesmoke; */
+  background: whitesmoke;
+}
+
+.scope :global(div#all-legend.active){
+  background-color: unset;
+  color: whitesmoke;
+}
+
+.scope :global(.workout-card-details-body li.core h2),
+.scope :global(.workout-card-details-body li.core span),
+.scope :global(.workout-card-details-body li.cardio span),
+.scope :global(.workout-card-details-body li.cardio h2){
+  color: black;
+}
+
+.scope :global(.workout-card-details-body.cardio span.set-weight),
+.scope :global(.workout-card-details-body.core span.set-weight),
+.scope :global(.workout-card-details-body.core span.exercise-name){
+  color: black;
+}
+
+.scope :global(.lvl-1-exe-data span){
+  color: whitesmoke !important;
+}
+
+.scope :global(div#new-exercise-popup){
+  padding: 30px;
+  top: 20%;
+  left: 33%;
+  background-color: #1f2421;
+  width: 650px;
+  height: 325px;
+  border-radius: 20px;
+  /* border: 3px solid whitesmoke; */
+  filter: drop-shadow(20px 20px 10px #0000009f);
+}
+
+.scope :global(#new-workout-popup){
+  height: max-content;
+  width: max-content;
+  top: 20%;
+  left: 33%;
+  background-color: #1f2421;
+  border-radius: 20px;
+  filter: drop-shadow(20px 20px 10px #0000009f);
+}
+
+.scope :global(input.new-exercise-name){
+  font-size: 16pt;
+  color: whitesmoke;
+  background-color: var(--black);
+  padding: 10px 15px;
+  margin: 15px 0;
+  width: 100%;
+  border-radius: 7px;
+}
+
+.scope :global(input.new-exercise-name:focus){
+  background-color: rgb(40, 40, 40);
+}
+
+.scope :global(div.expansion-button-container){
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.scope :global(button.click-for-more),
+.scope :global(button.direct-log){
+  background-color: var(--darkGray);
+  width: 120px;
+  font-size: 12pt;
+  border-radius: 10px;
+  padding: 5px;
+  transition: border 300ms ease;
+  border: 2px solid transparent;
+  color: whitesmoke;
+}
+
+.scope :global(button.click-for-more:hover),
+.scope :global(button.direct-log:hover){
+  border: 2px solid white;
+}
+
+.scope :global(div.exe-card-bottom){
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  width: 100%;
+}
+
+.scope :global(div.exe-card-bottom-body){
+  /* padding: 20px; */
+  height: 95%;
+  width: 100%;
+}
+
+.scope :global(div.greater-chart-area){
+  background-color: var(--darkGray);
+  border-radius: 10px;
+  width: 100%;
+  height: 100%;
+}
+
+.scope :global(div.exe-card-top){
+  display: flex;
+  height: 100%;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.scope :global(.exe-card-bottom-header){
+  display: none;
+}

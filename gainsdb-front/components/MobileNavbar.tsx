@@ -64,7 +64,12 @@ export default function Navbar({ sidebar }: Props) {
           Profile
         </Link>
       ) : (
-        username && <span>Hi, {username}!</span>
+        username && (
+          <div className="flex items-center gap-2 rounded-md border border-[var(--lightGray2)] bg-[var(--charcoal-blue-dark)] px-2 py-1">
+            <FaUser className="rounded-full border border-[var(--upper-body)] bg-[var(--near-black)] p-1 text-[1.25rem] text-[var(--upper-body)]" />
+            <span className="text-[11pt]">{`Hi, ${username}!`}</span>
+          </div>
+        )
       )}
 
       {username ? (

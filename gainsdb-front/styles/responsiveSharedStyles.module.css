@@ -1,0 +1,658 @@
+/* Extracted from global.css */
+.scope {}
+
+/** MOBILE */
+
+.scope :global(.hamburger-menu-container){
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 8px;
+  margin-right: 1.5rem;
+}
+
+.scope :global(.hamburger-menu-container:active){
+  background-color: gray;
+}
+
+.scope :global(.mobile-legend label){
+  background-color: rgb(31, 41, 55);
+  display: flex;
+  padding: 0px 10px;
+  border-radius: 8px;
+  justify-content: space-between;
+  font-size: 14pt;
+  align-items: center;
+}
+
+@media (max-width: 1378px){
+  .scope :global(ul.dashboard-list){
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 1320px){
+  .scope :global(.coming-soon-page-body){
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .scope :global(.features-half){
+    width: 100%;
+    align-items: center;
+  }
+
+  .scope :global(.suggestions-half),
+.scope :global(.features-half){
+    margin-right: 0;
+  }
+
+  .scope :global(.coming-soon-module){
+    width: 56%;
+    min-width: 568px;
+  }
+}
+
+@media (max-width: 1285px){
+  .scope :global(ul.exercises-ul){
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1100px){
+  .scope :global(#history-page div.page-header){
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 1000px){
+  .scope :global(div.exercises-legend-filter){
+    font-size: 10pt;
+    padding: 5px 5px;
+  }
+}
+
+@media (max-width: 900px){
+  .scope :global(#coming-soon-page){
+    width: 640px;
+  }
+}
+
+@media (max-width: 748px){
+  .scope :global(input#exe-search){
+    font-size: 14pt;
+  }
+
+  .scope :global(#coming-soon-page){
+    width: 100%;
+  }
+
+  .scope :global(select.new-workout-field){
+    max-width: 80vw;
+  }
+
+  .scope :global(#history-page div.page-header){
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scope :global(div.exercises-legend){
+    position: relative;
+    min-width: unset;
+    max-width: 100vw;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .scope :global(.mobile-legend){
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .scope :global(.mobile-legend-popout){
+    background-color: rgb(60 60 60);
+    border-radius: 8px;
+    display: none;
+    padding: 10px;
+    flex-direction: row;
+    position: absolute;
+    z-index: 10;
+    left: 100px;
+    top: 60px;
+  }
+
+  .scope :global(.mobile-legend-popout.active){
+    display: inline-flex;
+  }
+
+  .scope :global(label.sort){
+    font-size: 12pt;
+    position: relative;
+  }
+
+  .scope :global(label.sort:active){
+    background-color: darkgray;
+  }
+
+  .scope :global(ul.history){
+    justify-content: center;
+  }
+
+  .scope :global(.workout-card-glance-body ul){
+    padding-inline-start: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .scope :global(.glance-exe){
+    width: 100%;
+    flex: none;
+    max-width: none;
+  }
+
+  .scope :global(.clear-button.inactive){
+    background-color: lightgray;
+    color: gray;
+  }
+
+  .scope :global(ul.exercises-ul){
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px){
+  .scope :global(.coming-soon-module){
+    min-width: 400px;
+    width: 90vw;
+  }
+
+  .scope :global(.coming-soon-module#suggestions){
+    width: 100%;
+    height: unset;
+    max-height: 1000px;
+    margin: 10px 0;
+  }
+
+  .scope :global(.coming-soon-module#suggestions form){
+    padding: 0;
+  }
+
+  .scope :global(.coming-soon-module#suggestions form > div){
+    flex-wrap: wrap;
+  }
+
+  .scope :global(#coming-soon-page){
+    width: 100vw;
+    padding-bottom: 100px;
+  }
+
+  .scope :global(.coming-soon-page-body){
+    flex-direction: column;
+  }
+
+  .scope :global(.features-half div){
+    margin: 10px 0;
+  }
+
+  .scope :global(div.suggestions-half input.submit),
+.scope :global(div.suggestions-half input.clear-button){
+    font-size: 10pt;
+    height: 40px;
+    width: 80px;
+    margin: 5px 5px 5px 10px;
+  }
+
+  .scope :global(.suggestion-board-container){
+    position: unset;
+    padding: unset;
+  }
+
+  .scope :global(.suggestion-board-container-header){
+    width: 100%;
+  }
+
+  .scope :global(.suggestion-board){
+    width: 100%;
+    max-height: 500px;
+  }
+
+  .scope :global(.suggestion-container){
+    width: 100%;
+    margin: unset;
+    padding: 10px;
+    /* margin: 8px 0; */
+    /* height: 100%; */
+    height: unset;
+    min-height: 100px;
+  }
+
+  .scope :global(.suggestion-board-container .nav-button){
+    display: none;
+    font-size: 16pt;
+    bottom: 0;
+  }
+
+  .scope :global(.suggestion-board-container .nav-button#left){
+    left: 8%;
+  }
+
+  .scope :global(.suggestion-board-container .nav-button#right){
+    right: 8%;
+  }
+
+  .scope :global(.suggestion-board-track){
+    align-items: baseline;
+    flex-direction: column;
+    justify-content: space-evenly;
+    height: 100%;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 580px){
+  .scope :global(div.exe-header){
+    flex-direction: column;
+    align-items: flex-start;
+    height: fit-content;
+  }
+
+  .scope :global(#history-page){
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-bottom: 150px;
+  }
+
+  .scope :global(div.exercises-legend){
+    position: relative;
+    min-width: unset;
+    max-width: 100vw;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .scope :global(.mobile-legend){
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .scope :global(.mobile-legend-popout){
+    flex-direction: column;
+    position: absolute;
+    left: 5%;
+    top: 50px;
+  }
+
+  .scope :global(.mobile-legend-popout.active){
+    display: flex;
+  }
+
+  .scope :global(li.workout-card){
+    margin: 15px 8px;
+    height: fit-content;
+  }
+
+  .scope :global(.workout-card-glance-body ul){
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+    padding-inline-start: 0;
+  }
+
+  .scope :global(.glance-exe){
+    width: 100%;
+    flex: none;
+    max-width: none;
+    font-size: 10pt;
+    height: 72px;
+    padding: 4px 8px;
+  }
+
+  .scope :global(.workout-card-details-body){
+    max-height: unset;
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 512px){
+  .scope :global(.new-workout-field#input-weight){
+    width: 50%;
+  }
+
+  .scope :global(.new-workout-field#input-weight::placeholder),
+.scope :global(.new-workout-field#input-reps::placeholder){
+    font-size: 12pt;
+  }
+
+  .scope :global(.new-workout-field#input-reps){
+    width: 33%;
+  }
+
+  .scope :global(select.new-workout-field){
+    max-width: unset;
+    font-size: 14pt;
+    padding: 15px;
+  }
+
+  .scope :global(select option){
+    font-size: 12pt;
+  }
+
+  .scope :global(.new-workout-field#exercises-list){
+    width: 100% !important;
+  }
+
+  .scope :global(button.new-workout-button){
+    font-size: 18pt;
+    width: 150px;
+    height: 75px;
+    text-transform: uppercase;
+    font-family: var(--oswald);
+  }
+
+  .scope :global(form#new-set-form){
+    width: 80vw;
+    margin-top: 20px;
+    margin-bottom: 150px;
+    padding: 10px;
+  }
+
+  .scope :global(form#new-set-form input){
+    width: 100%;
+    font-size: 14pt;
+    padding: 15px;
+  }
+
+  .scope :global(body){
+  }
+
+  .scope :global(main){
+  }
+
+  .scope :global(h1.page-header){
+    font-size: 1.75rem;
+  }
+
+  .scope :global(.dashboard-body){
+    width: 100%;
+    padding: 0;
+  }
+
+  .scope :global(div.dashboard-card){
+    width: unset;
+  }
+
+  .scope :global(div.form-xl-row){
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+
+  .scope :global(div.timeframe-filter span.timeframe){
+    display: block;
+    margin: 20px 0 0 0;
+  }
+
+  .scope :global(.settings-footer){
+    padding-bottom: 100px;
+  }
+
+  .scope :global(span.app-signature){
+    font-size: 12pt;
+  }
+
+  .scope :global(.coming-soon-module h2){
+    font-size: 14pt;
+  }
+
+  .scope :global(.coming-soon-module li){
+    font-size: 12pt;
+  }
+
+  .scope :global(#exercises-page){
+    background-color: var(--black);
+    padding-left: 5px;
+    padding-bottom: 150px;
+    width: 100vw;
+  }
+
+  .scope :global(.exe-header){
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0 15px;
+    height: unset;
+    position: relative;
+  }
+
+  .scope :global(div.exercises-legend){
+    margin: 10px 20px;
+  }
+
+  .scope :global(.exe-header .header-left){
+    align-items: flex-start;
+  }
+
+  .scope :global(input.exe-search){
+    margin: 10px auto;
+  }
+
+  .scope :global(ul.exercises-ul){
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    padding-bottom: 150px;
+  }
+
+  .scope :global(li.exercise-card){
+    /* width: 100%; */
+    margin: unset;
+    height: 120px;
+    min-height: 100px;
+    max-width: unset;
+    width: 100%;
+    padding: 10px;
+  }
+
+  .scope :global(div.workout-card-header span.day){
+    font-size: 20pt;
+  }
+
+  .scope :global(li.exercise-card.active){
+    width: 100%;
+    height: fit-content;
+    flex-wrap: wrap;
+  }
+
+  .scope :global(div.workout-card-details-body.null){
+    padding: 10px;
+  }
+
+  .scope :global(li.exercise-card.active.expand2){
+    flex-direction: column;
+    height: unset;
+    min-height: 600px;
+  }
+
+  .scope :global(div.exe-card-bottom){
+    height: 400px;
+  }
+
+  .scope :global(div.exe-card-left){
+    max-height: unset;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    /* height: 200px; */
+  }
+
+  .scope :global(div.exe-card-top){
+    flex-direction: column;
+    max-height: unset;
+  }
+
+  .scope :global(div.expanded-lvl-1){
+    background-color: var(--darkGray);
+    border-radius: var(--border-radius-popup);
+    display: flex;
+    padding: unset;
+    justify-content: center;
+    min-width: unset;
+    max-width: unset;
+    width: 100%;
+  }
+
+  .scope :global(div.lvl-1-exe-data){
+    width: 100%;
+    padding: 10px 20px;
+    align-items: flex-start;
+    max-width: unset;
+  }
+
+  .scope :global(li.exercise-card h2){
+    font-size: 22pt;
+  }
+
+  .scope :global(li#add-exercise-card){
+    display: flex;
+    justify-content: center;
+    width: 160px;
+    height: 60px;
+    border-color: whitesmoke;
+    min-height: unset;
+    padding: unset;
+  }
+
+  .scope :global(li#add-exercise-card h2){
+    font-family: var(--oswald);
+    font-size: 1.25rem;
+  }
+
+  .scope :global(div.popup#new-workout-popup){
+    position: fixed;
+    width: 100vw;
+    bottom: -20%;
+    left: 0;
+    height: fit-content;
+  }
+
+  .scope :global(div.popup#new-workout-popup h2){
+    font-size: 2rem;
+    padding-bottom: 0;
+  }
+
+  .scope :global(form#new-set-form){
+    margin: 10px;
+  }
+
+  .scope :global(input.exe-search){
+    font-size: 16pt;
+    margin-top: 20px;
+  }
+
+  .scope :global(.exe-header .clear-button){
+    position: absolute;
+    right: 60px;
+    top: 75%;
+    color: black;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scope :global(.click-block){
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+  }
+
+  .scope :global(.popup#new-exercise-popup){
+    width: 100vw;
+    left: 0;
+  }
+
+}
+
+@media screen and (max-width: 760px){
+  .scope :global(ul.history){
+    padding: 0;
+  }
+}
+
+/* Small tablets (iPads, large phones in landscape) */
+@media (max-width: 768px){
+  .scope :global(main){
+    padding-top: 3rem;
+  }
+
+  .scope :global(ul.dashboard-list){
+    justify-content: center;
+    width: 100%;
+    padding: 30px 0 150px 0;
+  }
+}
+
+.scope :global(div.suggestion-container.skeleton){
+  @apply animate-pulse;
+  background-color: var(--skeleton-gray);
+}
+
+.scope :global(.nav-button.disabled){
+  border-radius: 5px;
+}
+
+.scope :global(.suggestion-name),
+.scope :global(.suggestion-text){
+  color: white !important;
+}
+
+.scope :global(.new-workout-field){
+  position: relative;
+  display: inline-block;
+}
+
+.scope :global(.new-workout-field input[type="date"]){
+  color: white;
+  background: #2a2a2a;
+  padding-right: 2rem;
+}
+
+.scope :global(.new-workout-field::after){
+  content: "📅";
+  /* or use background-image: url(...svg) */
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #06d6a0;
+  pointer-events: none;
+}
+
+.scope :global(.new-workout-field:hover::after){
+  color: #f77f00;
+}
+
+.scope :global(p.loading-text){
+  font-size: 240pt;
+}
