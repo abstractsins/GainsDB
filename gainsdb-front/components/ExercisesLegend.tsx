@@ -66,7 +66,7 @@ export default function ExercisesLegend({ activeCategoryOverride, onCategorySele
         <div className="exercises-legend">
             {isMobile
                 ? (
-                    <div className="mobile-legend">
+                    <div className="mobile-legend" ref={legendRef}>
                         <label className="sort" onClick={sortMenu}>
                             Sort by Category
                             <MdOutlineSort className="m-2 text-[18pt]" />
@@ -74,7 +74,6 @@ export default function ExercisesLegend({ activeCategoryOverride, onCategorySele
                         <input onClick={() => handleClick('all')} disabled={!activeCategory} className={`${activeCategory && activeCategory !== 'all' ? '' : 'inactive'} clear-button`} type="button" value="Clear" />
                         <div
                             className={`${isLegendVisible ? 'active' : ''} mobile-legend-popout`}
-                            ref={legendRef}
                         >
                             {categories.map((category) => (
                                 <div

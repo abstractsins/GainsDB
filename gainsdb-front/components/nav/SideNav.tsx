@@ -14,9 +14,10 @@ import { IoSettingsSharp, IoSparklesSharp } from "react-icons/io5";
 
 interface props {
   currentUserNavPath: RouteSegment;
+  onLinkClick?: () => void;
 }
 
-export default function SideNav({ currentUserNavPath }: props) {
+export default function SideNav({ currentUserNavPath, onLinkClick }: props) {
   // Cache reusable string
 
   const dashboardLinks = [
@@ -64,6 +65,7 @@ export default function SideNav({ currentUserNavPath }: props) {
           className={`${styles.dashboardLink} ${currentUserNavPath === link.route ? styles.currentUserNavPath : ""}`}
           href={`/${RouteSegment.User}/${link.route}`}
           key={link.label}
+          onClick={onLinkClick}
         >
           <div className={`${styles.dashboardLinkText}`}>
             {link.icon} {link.label}

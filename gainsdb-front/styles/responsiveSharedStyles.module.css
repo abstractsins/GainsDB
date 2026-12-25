@@ -656,3 +656,269 @@
 .scope :global(p.loading-text){
   font-size: 240pt;
 }
+
+/** EXERCISES PAGE - MOBILE */
+@media (max-width: 768px){
+  .scope :global(#exercises-page){
+    box-sizing: border-box;
+    width: 100%;
+    /* bottom space keeps the last card clear of the fixed footer */
+    padding: 1rem 1rem 7rem;
+  }
+
+  .scope :global(#exercises-page .exe-header){
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    height: auto;
+    padding: 0;
+    position: relative;
+  }
+
+  .scope :global(#exercises-page h1.page-header){
+    margin: 0 0 0.25rem;
+  }
+
+  .scope :global(#exercises-page input#exe-search){
+    box-sizing: border-box;
+    width: 100%;
+    height: 3rem;
+    margin: 0;
+    padding: 0 3rem 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .scope :global(#exercises-page .exe-header .clear-button){
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    transform: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1.25rem;
+    color: var(--foreground);
+    background: none;
+    border: none;
+  }
+
+  /* Category filter */
+  .scope :global(#exercises-page div.exercises-legend){
+    min-width: 0;
+    max-width: 100%;
+    margin: 0.75rem 0;
+  }
+
+  .scope :global(#exercises-page .mobile-legend){
+    display: flex;
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .scope :global(#exercises-page .mobile-legend label.sort){
+    box-sizing: border-box;
+    flex: 1;
+    height: 3rem;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .scope :global(#exercises-page .mobile-legend input.clear-button){
+    box-sizing: border-box;
+    width: 6rem;
+    height: 3rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  .scope :global(#exercises-page .mobile-legend-popout){
+    box-sizing: border-box;
+    display: none;
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: rgb(60 60 60);
+  }
+
+  .scope :global(#exercises-page .mobile-legend-popout.active){
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+
+  .scope :global(#exercises-page div.exercises-legend-filter){
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+
+  /* Cards */
+  .scope :global(#exercises-page ul.exercises-ul){
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.75rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .scope :global(#exercises-page li.exercise-card),
+  .scope :global(#exercises-page li.exercise-card.active),
+  .scope :global(#exercises-page li.exercise-card.active.expand2){
+    box-sizing: border-box;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    width: 100%;
+    height: auto;
+    min-height: 6rem;
+    margin: 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .scope :global(#exercises-page li.exercise-card h2){
+    margin: 0;
+    font-size: 1.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .scope :global(#exercises-page li#add-exercise-card){
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0;
+    border-color: whitesmoke;
+  }
+
+  .scope :global(#exercises-page li#add-exercise-card h2){
+    font-family: var(--oswald);
+    font-size: 1.25rem;
+  }
+
+  .scope :global(#exercises-page div.exe-card-top){
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    height: auto;
+    max-height: none;
+  }
+
+  .scope :global(#exercises-page div.exe-card-left){
+    flex: 1;
+    gap: 0.75rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .scope :global(#exercises-page div.expansion-button-container){
+    justify-content: flex-start;
+    gap: 0.75rem;
+  }
+
+  .scope :global(#exercises-page button.direct-log),
+  .scope :global(#exercises-page button.click-for-more){
+    flex: 1;
+    width: auto;
+    min-height: 2.75rem;
+  }
+
+  .scope :global(#exercises-page div.expanded-lvl-1){
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .scope :global(#exercises-page div.expanded-lvl-1 .workout-card-details-body){
+    box-sizing: border-box;
+    min-height: 0;
+  }
+
+  .scope :global(#exercises-page .recharts-responsive-container){
+    box-sizing: border-box;
+  }
+
+  .scope :global(#exercises-page div.expanded-lvl-1 button#cancel-button){
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    padding: 0.375rem;
+    font-size: 1.25rem;
+  }
+
+  .scope :global(#exercises-page div.exe-card-bottom){
+    height: 20rem;
+  }
+
+  /* New exercise popup */
+  .scope :global(#exercises-page div#new-exercise-popup){
+    box-sizing: border-box;
+    position: absolute;
+    top: 5rem;
+    right: 1rem;
+    left: 1rem;
+    width: auto;
+    max-width: 30rem;
+    height: auto;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  .scope :global(#exercises-page div#new-exercise-popup h2.popup-header){
+    margin: 0 3rem 0.5rem 0;
+    font-size: 1.75rem;
+  }
+
+  .scope :global(#exercises-page div#new-exercise-popup .popup-footer button){
+    height: 3.25rem;
+  }
+
+  /* 513-768px had no backdrop, so the popup sat inside the page */
+  .scope :global(#exercises-page .click-block){
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+  }
+
+  .scope :global(#exercises-page input.new-exercise-name){
+    box-sizing: border-box;
+  }
+}
+
+/** WORKOUT HISTORY - MOBILE: cards are only as tall as their content */
+@media (max-width: 768px){
+  .scope :global(#history-page li.workout-card){
+    height: auto;
+    min-height: 0;
+  }
+
+  .scope :global(#history-page div.workout-card-glance-body){
+    height: auto;
+  }
+
+  .scope :global(#history-page div.workout-card-glance-body ul){
+    margin-bottom: 0;
+  }
+
+  .scope :global(#history-page .workout-card-details-body){
+    box-sizing: border-box;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .scope :global(#history-page ul.workout-detail-exercise-sets){
+    flex-wrap: nowrap;
+    max-height: none;
+    margin-bottom: 0;
+  }
+}

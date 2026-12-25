@@ -53,6 +53,12 @@ export default function DashboardLayout({
 
   const closeMenu = () => setIsMenuActive(false);
 
+  // Close menu when keyboard focus moves out of it (mouse is handled below)
+  const handleMenuBlur = (event: React.FocusEvent<HTMLElement>) => {
+    const nextFocused = event.relatedTarget;
+    if (nextFocused && !event.currentTarget.contains(nextFocused)) closeMenu();
+  };
+
   // Remove waiter and add window event listener for resizing
   useEffect(() => {
     clearWaiter();
@@ -76,7 +82,12 @@ export default function DashboardLayout({
   // Close menu when clicking outside of it
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+      const target = event.target as Element;
+
+      // The hamburger button toggles the menu itself
+      if (target.closest(".hamburger-menu-container")) return;
+
+      if (menuRef.current && !menuRef.current.contains(target)) {
         setIsMenuActive(false);
       }
     };
@@ -126,7 +137,7 @@ export default function DashboardLayout({
         {/* Sidebar */}
         <aside
           ref={menuRef}
-          onBlur={closeMenu}
+          onBlur={handleMenuBlur}
           className={`${isMobile ? styles.mobile : styles.fullView} ${isMenuActive ? styles.active : ""}`}
         >
           {!isMobile && (
@@ -138,7 +149,10 @@ export default function DashboardLayout({
 
           <h2 className={styles.asideHeader}>GainsDB</h2>
           <nav>
-            <SideNav currentUserNavPath={currentUserNavPath} />
+            <SideNav
+              currentUserNavPath={currentUserNavPath}
+              onLinkClick={closeMenu}
+            />
           </nav>
         </aside>
 
