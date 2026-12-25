@@ -47,7 +47,6 @@ input {
   border: 1px solid #ccc;
 }
 
-<<<<<<< HEAD
 div.image-container-coming-soon {
   display: flex;
   justify-content: center;
@@ -3172,10 +3171,10 @@ div.suggestion-container.skeleton {
 
 p.loading-text {
   font-size: 240pt;
-=======
+}
+
 @media (max-width: 480px) {
   h1 {
     margin-block-start: 0.33rem;
   }
->>>>>>> dev
 }
