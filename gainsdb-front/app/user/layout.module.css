@@ -52,7 +52,7 @@ aside.fullView h2 {
 
 .mobileBackdrop {
   position: fixed;
-  top: 64px;
+  top: var(--mobile-nav-height);
   right: 0;
   bottom: 0;
   left: 0;
@@ -72,10 +72,10 @@ aside.mobile {
   background-color: rgba(17, 24, 39, 0.9);
   backdrop-filter: blur(6px);
   position: fixed;
-  top: 64px;
+  top: var(--mobile-nav-height);
   right: -100%;
   width: 14rem;
-  height: calc(100dvh - 64px);
+  height: calc(100dvh - var(--mobile-nav-height));
   overflow-y: auto;
   z-index: 100;
   transition: right 500ms ease-in-out;

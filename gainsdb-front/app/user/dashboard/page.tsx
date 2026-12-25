@@ -162,78 +162,77 @@ export default function DashboardPage() {
       </div>
 
       <div id="dashboard-page">
-        <div className="dashboard-body">
-          <ul className="dashboard-list">
-            {/* TOTAL WORKOUTS */}
-            <li className="dashboard-list">
-              <InfoCard
-                icon={<FaClipboardList />}
-                title="Logged Workouts"
-                value={dashboardData?.totalWorkouts}
-                description={
-                  dashboardData &&
-                  `over ${totalWeeks || 0} week${totalWeeks === 1 ? "" : "s"}`
-                }
-                id="logged-workouts"
-              />
-            </li>
+        <ul className={styles.cardList}>
+          {/* TOTAL WORKOUTS */}
+          <li className={styles.cardListItem}>
+            <InfoCard
+              icon={<FaClipboardList />}
+              title="Logged Workouts"
+              value={dashboardData?.totalWorkouts}
+              description={
+                dashboardData &&
+                `over ${totalWeeks || 0} week${totalWeeks === 1 ? "" : "s"}`
+              }
+              id="logged-workouts"
+              largeValue
+            />
+          </li>
 
-            {/* MOST LOGGED EXERCISE */}
-            <li className="dashboard-list">
-              <InfoCard
-                icon={<IoRibbon />}
-                title="Most Logged"
-                value={dashboardData?.mostLoggedExe?.[0]?.exercise_name}
-                description={
-                  dashboardData &&
-                  `${mostLogged || 0} workout${mostLogged === 1 ? "" : "s"}`
-                }
-                id="most-logged"
-              />
-            </li>
+          {/* MOST LOGGED EXERCISE */}
+          <li className={styles.cardListItem}>
+            <InfoCard
+              icon={<IoRibbon />}
+              title="Most Logged"
+              value={dashboardData?.mostLoggedExe?.[0]?.exercise_name}
+              description={
+                dashboardData &&
+                `${mostLogged || 0} workout${mostLogged === 1 ? "" : "s"}`
+              }
+              id="most-logged"
+            />
+          </li>
 
-            {/* LEAST LOGGED EXERCISE */}
-            <li className="dashboard-list">
-              <InfoCard
-                icon={<BsExclamationTriangle />}
-                title="Least Logged"
-                value={
-                  dashboardData?.mostLoggedExe?.slice(-1)[0]?.exercise_name
-                }
-                description={
-                  dashboardData &&
-                  `${leastLogged || 0} workout${leastLogged === 1 ? "" : "s"}`
-                }
-                id="least-logged"
-              />
-            </li>
+          {/* LEAST LOGGED EXERCISE */}
+          <li className={styles.cardListItem}>
+            <InfoCard
+              icon={<BsExclamationTriangle />}
+              title="Least Logged"
+              value={
+                dashboardData?.mostLoggedExe?.slice(-1)[0]?.exercise_name
+              }
+              description={
+                dashboardData &&
+                `${leastLogged || 0} workout${leastLogged === 1 ? "" : "s"}`
+              }
+              id="least-logged"
+            />
+          </li>
 
-            {/* MOST WEIGHT */}
-            <li className="dashboard-list">
-              <InfoCard
-                icon={<FaWeightHanging />}
-                title="Most Weight"
-                value={mostWeightStringification()}
-                description={
-                  dashboardData &&
-                  dashboardData?.theMostWeight?.[0]?.exercise_name
-                }
-                id="most-weight"
-              />
-            </li>
+          {/* MOST WEIGHT */}
+          <li className={styles.cardListItem}>
+            <InfoCard
+              icon={<FaWeightHanging />}
+              title="Most Weight"
+              value={mostWeightStringification()}
+              description={
+                dashboardData &&
+                dashboardData?.theMostWeight?.[0]?.exercise_name
+              }
+              id="most-weight"
+            />
+          </li>
 
-            {/* GAINED MOST VOLUME */}
-            <li className="dashboard-list">
-              <InfoCard
-                icon={<BsGraphUpArrow />}
-                title="Gained Most Volume"
-                value={dashboardData?.mostVolumeChange?.[0]?.exercise_name}
-                description={dashboardData && gainedMostVolumeDesc()}
-                id="gained-most-volume"
-              />
-            </li>
-          </ul>
-        </div>
+          {/* GAINED MOST VOLUME */}
+          <li className={styles.cardListItem}>
+            <InfoCard
+              icon={<BsGraphUpArrow />}
+              title="Gained Most Volume"
+              value={dashboardData?.mostVolumeChange?.[0]?.exercise_name}
+              description={dashboardData && gainedMostVolumeDesc()}
+              id="gained-most-volume"
+            />
+          </li>
+        </ul>
       </div>
     </>
   );

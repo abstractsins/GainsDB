@@ -43,6 +43,9 @@
   --action-button-active: var(--green-4);
   --footer-link-hover: var(--nice-blue);
 
+  /* LAYOUT */
+  --mobile-nav-height: 58px;
+
   /* BORDER-RADIUS */
   --border-radius-popup: 7px;
   --border-radius-page-section: 7px;

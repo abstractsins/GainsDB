@@ -4,13 +4,22 @@ interface Props {
   value: string | number | React.ReactNode;
   description: string | undefined;
   id: string;
+  /** Larger text, for short values such as a plain count */
+  largeValue?: boolean;
 }
 
 import { toTitleCase } from "@/utils/utils";
 import DashboardCardLoader from "./DashboardCardLoader";
 import styles from "./DashboardCard.module.css";
 
-const InfoCard = ({ icon, title, value, description, id }: Props) => {
+const InfoCard = ({
+  icon,
+  title,
+  value,
+  description,
+  id,
+  largeValue = false,
+}: Props) => {
   let textLength;
   if (typeof value === "string") {
     textLength = value.toString().length;
@@ -30,7 +39,11 @@ const InfoCard = ({ icon, title, value, description, id }: Props) => {
       </header>
       <div className={styles.dashboardCardBody}>
         <div className={styles.dashboardCardValueContainer}>
-          <span className={styles.dashboardCardValue} style={style} id={id}>
+          <span
+            className={`${styles.dashboardCardValue} ${largeValue ? styles.largeValue : ""}`}
+            style={style}
+            id={id}
+          >
             {cardValue || <DashboardCardLoader />}
           </span>
         </div>

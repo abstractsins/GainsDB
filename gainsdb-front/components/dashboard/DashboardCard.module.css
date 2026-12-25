@@ -61,6 +61,10 @@ span.dashboardCardValue {
   font-size: calc(3rem - 0.03rem * var(--char-count));
 }
 
+span.dashboardCardValue.largeValue {
+  font-size: 4.25rem;
+}
+
 .dashboardCardDescContainer {
   display: flex;
   width: 100%;

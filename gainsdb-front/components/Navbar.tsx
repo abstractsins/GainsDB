@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { RouteSegment } from "@/constants/generalConstants";
 
+import styles from "./Navbar.module.css";
+
 export default function Navbar() {
   const { data: session, status } = useSession();
   const username = session?.user?.name;
@@ -15,7 +17,7 @@ export default function Navbar() {
   return (
     <>
       {username && (
-        <header className="nav-header">
+        <header className={styles.header}>
           {username && (
             <Link
               href={`/${RouteSegment.User}/${RouteSegment.Dashboard}`}

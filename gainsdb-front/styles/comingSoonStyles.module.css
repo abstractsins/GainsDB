@@ -141,12 +141,6 @@
   overflow: scroll;
 }
 
-.scope :global(ul.dashboard-list .suggestion-body p){
-  display: flex;
-  flex-wrap: wrap;
-  padding: 10px;
-}
-
 .scope :global(.suggestion-board-container){
   position: relative;
   /* background-color: red; */

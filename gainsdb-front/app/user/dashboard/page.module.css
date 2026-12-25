@@ -31,3 +31,37 @@ p.pageLevelErrorText {
   margin: var(--margin-standard-1);
   padding: var(--padding-standard-1);
 }
+
+/* Card list */
+
+.cardList {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+
+.cardListItem {
+  margin: 10px;
+  list-style: none;
+}
+
+@media (max-width: 1378px) {
+  .cardList {
+    justify-content: center;
+    padding: 1rem;
+  }
+}
+
+/* Mobile: bottom space keeps the last card clear of the fixed footer */
+@media (max-width: 768px) {
+  .cardList {
+    width: 100%;
+    padding: 30px 0 150px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .cardList {
+    padding-top: 10px;
+  }
+}

@@ -23,7 +23,6 @@ import "@/styles/tokens.css";
 import "@/styles/global.css";
 import exercisesStyles from "@/styles/exercisesStyles.module.css";
 import historyStyles from "@/styles/historyStyles.module.css";
-import dashboardStyles from "@/styles/dashboardStyles.module.css";
 import settingsStyles from "@/styles/settingsStyles.module.css";
 import comingSoonStyles from "@/styles/comingSoonStyles.module.css";
 import responsiveSharedStyles from "@/styles/responsiveSharedStyles.module.css";
@@ -62,7 +61,7 @@ export default function RootLayout({
         <link rel="manifest" href="/webmanifest.json" />
       </head>
       <body
-        className={`${exercisesStyles.scope} ${historyStyles.scope} ${dashboardStyles.scope} ${settingsStyles.scope} ${comingSoonStyles.scope} ${responsiveSharedStyles.scope} ${aboutLegacyStyles.scope} ${styles.LandingBody} ${robotoSlab.variable} ${tourney.variable} ${oswald.variable} ${inter.className} antialiased relative`}
+        className={`${exercisesStyles.scope} ${historyStyles.scope} ${settingsStyles.scope} ${comingSoonStyles.scope} ${responsiveSharedStyles.scope} ${aboutLegacyStyles.scope} ${styles.LandingBody} ${robotoSlab.variable} ${tourney.variable} ${oswald.variable} ${inter.className} antialiased relative`}
       >
         <MobileProvider>
           <SessionProvider>

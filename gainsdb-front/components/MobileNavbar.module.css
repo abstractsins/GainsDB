@@ -1,0 +1,66 @@
+.header {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: var(--mobile-nav-height);
+  padding: 0 15px;
+  background-color: var(--darkGray);
+  color: whitesmoke;
+}
+
+.navLink {
+  display: flex;
+  align-items: center;
+}
+
+.navLink:hover {
+  color: var(--nice-blue);
+}
+
+.navLinkIcon {
+  margin-right: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.navLinkText {
+  font-family: var(--oswald);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+}
+
+.userBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--charcoal-blue-dark);
+  border: 1px solid var(--lightGray2);
+  border-radius: 0.375rem;
+}
+
+.userIcon {
+  padding: 0.25rem;
+  background-color: var(--near-black);
+  color: var(--upper-body);
+  border: 1px solid var(--upper-body);
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.greeting {
+  font-size: 11pt;
+}
+
+.menuIcon {
+  font-size: 20pt;
+}
+
+@media (min-width: 640px) {
+  .navLinkText {
+    font-size: 14pt;
+  }
+}
