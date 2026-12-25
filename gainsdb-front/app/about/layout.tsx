@@ -3,7 +3,6 @@
 import Link from "next/link";
 
 import { useSession } from "next-auth/react";
-import { Oswald, Tourney } from "next/font/google";
 
 import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState, useRef, useContext } from "react";
@@ -11,18 +10,6 @@ import { useEffect, useState, useRef, useContext } from "react";
 import { MdDashboard } from "react-icons/md";
 import { AiFillHome } from "react-icons/ai";
 import { useAuthContext } from "@/contexts/AuthContext";
-
-const oswald = Oswald({
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const tourney = Tourney({
-  subsets: ["latin"],
-  weight: ["100", "400", "700"],
-  display: "swap",
-});
 
 export default function DashboardLayout({
   children,

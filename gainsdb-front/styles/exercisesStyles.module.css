@@ -11,7 +11,7 @@
 .scope :global(span.coming-soon){
   display: flex;
   justify-content: center;
-  font-family: "Tourney";
+  font-family: var(--tourney);
   margin: 50px;
   font-size: 4rem;
 }
@@ -388,7 +388,7 @@
   display: flex;
   text-align: center;
   justify-content: center;
-  font-family: "Tourney";
+  font-family: var(--tourney);
 }
 
 .scope :global(li.upper-body),
