@@ -41,6 +41,28 @@
   border-color: var(--upper-body);
 }
 
+/* Links to each section, for mobile */
+
+.quickLinks {
+  display: none;
+}
+
+.quickLink {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  background-color: var(--charcoal-blue);
+  border-radius: var(--border-radius-text-input);
+  color: whitesmoke;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.quickLink:active {
+  background-color: var(--charcoal-blue-dark);
+}
+
 /* Shared by the sections */
 
 h2.sectionHeader {
@@ -56,7 +78,7 @@ h2.sectionHeader {
   text-align: center;
 }
 
-/* Smaller screens: the rolling average gets its own row */
+/* Smaller screens: the weekly trend gets its own row */
 
 @media (max-width: 1500px) {
   .sections {
@@ -64,7 +86,7 @@ h2.sectionHeader {
       "current log"
       "rolling rolling"
       "chart   chart";
-    grid-template-columns: minmax(200px, 1fr) 2fr;
+    grid-template-columns: minmax(220px, 1fr) 2fr;
   }
 }
 
@@ -81,6 +103,13 @@ h2.sectionHeader {
 /* Mobile */
 
 @media (max-width: 768px) {
+  .quickLinks {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
   .sections {
     grid-template-areas:
       "current"

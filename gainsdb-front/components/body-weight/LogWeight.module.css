@@ -29,8 +29,30 @@
   font-size: 1rem;
 }
 
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 button.submit {
   margin: 0;
+}
+
+.cancel {
+  height: 44px;
+  padding: 0 1rem;
+  background-color: var(--charcoal-blue);
+  border: none;
+  border-radius: 10px;
+  color: whitesmoke;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background-color: var(--charcoal-blue-dark);
 }
 
 .status {
@@ -42,6 +64,11 @@ button.submit {
 /* Takes no space until there is something to say */
 .status:empty {
   display: none;
+}
+
+.status.warning {
+  color: var(--core);
+  font-size: 0.875rem;
 }
 
 .status.error {

@@ -11,3 +11,124 @@
   position: absolute;
   inset: 0;
 }
+
+/* Dragging: selects a period, or moves along the chart when it's zoomed in */
+
+.draggable {
+  cursor: crosshair;
+  user-select: none;
+  touch-action: pan-y; /* vertical swipes still scroll the page */
+}
+
+.pannable {
+  cursor: grab;
+}
+
+.pannable.dragging {
+  cursor: grabbing;
+}
+
+/* The part of the chart inside the axes. Its left and right come from the TSX. */
+.chart > .plot {
+  z-index: 1;
+  bottom: 30px;
+  pointer-events: none;
+}
+
+.selection {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-color: rgba(147, 197, 253, 0.25);
+  border: solid var(--nice-blue);
+  border-width: 0 1px;
+}
+
+.selectionDates {
+  position: absolute;
+  top: 0.5rem;
+  left: 50%;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--near-black);
+  border-radius: var(--border-radius-text-input);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.nothingLogged {
+  position: absolute;
+  top: 0.75rem;
+  width: 100%;
+  color: var(--lightGray1);
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.dragging :global(.recharts-tooltip-wrapper) {
+  display: none;
+}
+
+/* Above the chart: where the weight started and ended, then its high and low,
+   which are also marked on the chart */
+
+.summary {
+  container-type: inline-size;
+  margin-bottom: 0.75rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(5, auto);
+  justify-content: start;
+  gap: 0.5rem 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  white-space: nowrap;
+}
+
+.statName {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+}
+
+.statDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.statValue {
+  font-size: 1.125rem;
+}
+
+.statDetail {
+  color: var(--lightGray1);
+  font-size: 0.75rem;
+}
+
+/* Too narrow for one row: high and low go below */
+@container (max-width: 560px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: stretch;
+    gap: 0.5rem;
+  }
+
+  .statValue {
+    font-size: 1rem;
+  }
+}
+
+/* No white box after a click. With the keyboard, the tooltip shows the position. */
+.chart :global(.recharts-surface) {
+  outline: none;
+}

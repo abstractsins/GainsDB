@@ -10,12 +10,17 @@ import {
 } from "@/constants/fetchConstants";
 import { BodyWeightEntry } from "@/utils/bodyWeight";
 
+export interface WeightChanges {
+  weightLbs?: number;
+  loggedAt?: string;
+}
+
 const url = `${process.env.NEXT_PUBLIC_BACKEND}/${Endpoints.BodyWeight}`;
 
 const newestFirst = (a: BodyWeightEntry, b: BodyWeightEntry) =>
   b.loggedAt.localeCompare(a.loggedAt) || b.id - a.id;
 
-/** Loads the user's weight entries, newest first, and adds new ones. */
+/** Loads the user's weight entries, newest first, and adds, edits and deletes them. */
 export function useBodyWeights() {
   const { data: session } = useSession();
   const router = useRouter();
@@ -71,18 +76,17 @@ export function useBodyWeights() {
     };
   }, [token, redirectIfExpired]);
 
-  /** Saves an entry. Returns an error message, or null when it worked. */
-  const addWeight = async (
-    weightLbs: number,
-    loggedAt: string,
+  /** Sends a change. Returns an error message, or null when it worked. */
+  const send = async (
+    request: { method: FetchMethods; path?: string; body?: WeightChanges },
+    failed: string,
+    onSuccess: (response: Response) => Promise<void> | void,
   ): Promise<string | null> => {
-    const failed = "Couldn't save your weight. Please try again.";
-
     try {
-      const response = await fetch(url, {
-        method: FetchMethods.POST,
+      const response = await fetch(url + (request.path ?? ""), {
+        method: request.method,
         headers: { ...ContentTypeAppJson, Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ weightLbs, loggedAt }),
+        body: request.body && JSON.stringify(request.body),
       });
 
       if (!response.ok) {
@@ -92,14 +96,44 @@ export function useBodyWeights() {
         return (await response.json()).error ?? failed;
       }
 
-      const entry: BodyWeightEntry = await response.json();
-      setEntries((prev) => [...prev, entry].sort(newestFirst));
+      await onSuccess(response);
       return null;
     } catch (err) {
-      console.error("Error saving weight:", err);
+      console.error(failed, err);
       return failed;
     }
   };
 
-  return { entries, loading, loadFailed, addWeight };
+  const addWeight = (weightLbs: number, loggedAt: string) =>
+    send(
+      { method: FetchMethods.POST, body: { weightLbs, loggedAt } },
+      "Couldn't save your weight. Please try again.",
+      async (response) => {
+        const entry: BodyWeightEntry = await response.json();
+        setEntries((prev) => [...prev, entry].sort(newestFirst));
+      },
+    );
+
+  const editWeight = (id: number, changes: WeightChanges) =>
+    send(
+      { method: FetchMethods.PATCH, path: `/${id}`, body: changes },
+      "Couldn't save your changes. Please try again.",
+      async (response) => {
+        const edited: BodyWeightEntry = await response.json();
+        setEntries((prev) =>
+          prev
+            .map((entry) => (entry.id === id ? edited : entry))
+            .sort(newestFirst),
+        );
+      },
+    );
+
+  const deleteWeight = (id: number) =>
+    send(
+      { method: FetchMethods.DELETE, path: `/${id}` },
+      "Couldn't delete this weight. Please try again.",
+      () => setEntries((prev) => prev.filter((entry) => entry.id !== id)),
+    );
+
+  return { entries, loading, loadFailed, addWeight, editWeight, deleteWeight };
 }

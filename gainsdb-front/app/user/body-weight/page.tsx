@@ -1,17 +1,24 @@
 "use client";
 
+import BodyWeightChart from "@/components/body-weight/BodyWeightChart";
 import CurrentWeight from "@/components/body-weight/CurrentWeight";
 import LogWeight from "@/components/body-weight/LogWeight";
 import RollingWeightChart from "@/components/body-weight/RollingWeight";
-import WeightChart from "@/components/body-weight/WeightChart";
 import { useBodyWeights } from "@/hooks/useBodyWeights";
-import { toWeightPoints } from "@/utils/bodyWeight";
 
 import globalStyles from "@/styles/globalStyles.module.css";
 import styles from "./page.module.css";
 
+const QUICK_LINKS = [
+  { label: "Current", id: "current-weight" },
+  { label: "Log", id: "log-weight" },
+  { label: "Trend", id: "weekly-trend" },
+  { label: "Chart", id: "weight-chart" },
+];
+
 export default function BodyWeight() {
-  const { entries, loading, loadFailed, addWeight } = useBodyWeights();
+  const { entries, loading, loadFailed, addWeight, editWeight, deleteWeight } =
+    useBodyWeights();
 
   // Shown in place of the charts
   let message: string | null = null;
@@ -26,20 +33,43 @@ export default function BodyWeight() {
     >
       <h1 className={globalStyles.pageHeader}>Body Weight</h1>
 
+      {/* Only shown on mobile, where the sections are stacked */}
+      <nav className={styles.quickLinks} aria-label="Sections on this page">
+        {QUICK_LINKS.map(({ label, id }) => (
+          <a key={id} href={`#${id}`} className={styles.quickLink}>
+            {label}
+          </a>
+        ))}
+      </nav>
+
       {/* page.module.css places the sections, so the order changes with width */}
       <div className={styles.sections}>
-        <section className={`${styles.section} ${styles.current}`}>
+        <section
+          id="current-weight"
+          className={`${styles.section} ${styles.current}`}
+        >
           <h2 className={styles.sectionHeader}>Current Body Weight</h2>
-          <CurrentWeight entry={message ? undefined : entries[0]} />
+          <CurrentWeight entries={message ? [] : entries} />
         </section>
 
-        <section className={`${styles.section} ${styles.log}`}>
+        <section
+          id="log-weight"
+          className={`${styles.section} ${styles.log}`}
+        >
           <h2 className={styles.sectionHeader}>Log Weight</h2>
-          <LogWeight onSave={addWeight} />
+          <LogWeight
+            entries={entries}
+            onAdd={addWeight}
+            onEdit={editWeight}
+            onDelete={deleteWeight}
+          />
         </section>
 
-        <section className={`${styles.section} ${styles.rolling}`}>
-          <h2 className={styles.sectionHeader}>7-Day Rolling Average</h2>
+        <section
+          id="weekly-trend"
+          className={`${styles.section} ${styles.rolling}`}
+        >
+          <h2 className={styles.sectionHeader}>Weekly Trend</h2>
           {message ? (
             <p className={styles.empty}>{message}</p>
           ) : (
@@ -47,17 +77,11 @@ export default function BodyWeight() {
           )}
         </section>
 
-        <section className={`${styles.section} ${styles.chart}`}>
-          <h2 className={styles.sectionHeader}>Body Weight Chart</h2>
-          {message ? (
-            <p className={styles.empty}>{message}</p>
-          ) : (
-            <WeightChart
-              points={toWeightPoints(entries)}
-              label="Weight"
-              color="var(--upper-body)"
-            />
-          )}
+        <section
+          id="weight-chart"
+          className={`${styles.section} ${styles.chart}`}
+        >
+          <BodyWeightChart entries={entries} message={message} />
         </section>
       </div>
     </div>

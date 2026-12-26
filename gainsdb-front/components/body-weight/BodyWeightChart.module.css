@@ -1,0 +1,88 @@
+.container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.container.fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 200; /* above the mobile navbar and side menu */
+  box-sizing: border-box;
+  padding: 1rem;
+  background-color: var(--background);
+}
+
+/* Title and controls, which drop below the title when they don't fit */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+div.header h2 {
+  margin: 0;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+button.fullscreenButton {
+  flex-shrink: 0;
+  font-size: 1.75rem;
+}
+
+/* Below the chart: a hint, or the selected period and a way back */
+.zoom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 0.75rem;
+  min-height: 32px; /* so the chart doesn't jump when the buttons appear */
+  color: var(--lightGray1);
+  font-size: 0.875rem;
+}
+
+/* Phones have no wheel */
+@media (hover: none) {
+  .wheelHint {
+    display: none;
+  }
+}
+
+.zoomButtons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.zoomButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 32px;
+  padding: 0 0.75rem;
+  background-color: var(--charcoal-blue);
+  border: none;
+  border-radius: var(--border-radius-text-input);
+  color: whitesmoke;
+  font-family: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.zoomButton:hover {
+  background-color: var(--charcoal-blue-dark);
+}
+
+.zoomButton:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
