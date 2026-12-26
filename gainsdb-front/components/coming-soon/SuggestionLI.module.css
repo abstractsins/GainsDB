@@ -42,7 +42,7 @@
     box-sizing: border-box;
     width: 100%;
     min-width: 100%;
-    height: auto;
+    height: 100%; /* every card matches the tallest one */
     min-height: 100px;
     padding: 10px;
   }

@@ -49,3 +49,9 @@
     font-size: 20pt;
   }
 }
+
+@media (max-width: 480px) {
+  .card {
+    margin: 7px 0;
+  }
+}

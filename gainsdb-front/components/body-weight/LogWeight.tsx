@@ -1,6 +1,8 @@
-import styles from "@/app/user/body-weight/page.module.css";
-import buttonStyles from "@/styles/buttons.module.css";
 import { useState } from "react";
+
+import pageStyles from "@/app/user/body-weight/page.module.css";
+import buttonStyles from "@/styles/buttons.module.css";
+import styles from "./LogWeight.module.css";
 
 export default function LogWeight() {
   const [loggedBodyWeight, setLoggedBodyWeight] = useState("");
@@ -23,29 +25,33 @@ export default function LogWeight() {
 
   return (
     <>
-      <h2 className={styles.sectionHeader}>Log Weight</h2>
+      <h2 className={pageStyles.sectionHeader}>Log Weight</h2>
 
-      <div className={styles.weightLoggingWrapper}>
-        <form onSubmit={logWeightFormSubmitHandler}>
-          <div className={styles.inputsWrapper}>
+      <form className={styles.form} onSubmit={logWeightFormSubmitHandler}>
+        <div className={styles.fields}>
+          <label className={styles.field}>
+            Date
             <input type="date" />
+          </label>
+          <label className={styles.field}>
+            Weight (lbs)
             <input
               type="number"
+              inputMode="decimal"
               value={loggedBodyWeight}
               step={0.01}
               min={0}
               onChange={loggedBodyWeightInputChangeHandler}
             />
-          </div>
-          <button
-            className={buttonStyles.submitButton}
-            type="submit"
-            value="log weight"
-          >
-            Log Weight
-          </button>
-        </form>
-      </div>
+          </label>
+        </div>
+        <button
+          className={`${buttonStyles.submitButton} ${styles.submit}`}
+          type="submit"
+        >
+          Log Weight
+        </button>
+      </form>
     </>
   );
 }

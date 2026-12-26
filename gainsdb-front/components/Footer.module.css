@@ -53,7 +53,20 @@
   }
 }
 
-@media (max-width: 753px) {
+/* Mobile: a slimmer bar, so it covers less of the page */
+@media (max-width: 768px) {
+  .footerWrapper {
+    padding: 2px 10px;
+  }
+
+  .footerWrapper.hasSideMenu {
+    display: none;
+  }
+
+  .footerLink {
+    margin: 0.125rem 0.25rem;
+    padding: 0.375rem 1rem;
+  }
 }
 
 @media (max-width: 480px) {

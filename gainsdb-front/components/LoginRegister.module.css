@@ -1,7 +1,10 @@
 .loginRegisterContainer {
-  background-color: var(--near-black);
-  /* background-color: color-mix(in srgb, var(--near-black) 97.5%, transparent); */
-  /* border: 1px solid silver; */
+  /* Frosted glass: see-through black, with whatever is behind it blurred.
+     Lower the 82% for clearer glass, raise it for darker. */
+  background-color: color-mix(in srgb, var(--near-black) 95%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: space-around;
@@ -11,7 +14,8 @@
   padding: 30px;
   margin-top: 2rem;
   z-index: 2;
-  filter: drop-shadow(-75px 100px 10px rgba(20, 20, 20, 0.8));
+  /* box-shadow, not drop-shadow, which would show through the glass */
+  box-shadow: -75px 100px 20px rgba(20, 20, 20, 0.8);
 }
 
 .title {

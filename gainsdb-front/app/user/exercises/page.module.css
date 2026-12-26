@@ -50,11 +50,10 @@
 /* Mobile */
 
 @media (max-width: 768px) {
-  /* Bottom space keeps the last card clear of the fixed footer */
   .page {
     box-sizing: border-box;
     width: 100%;
-    padding: 1rem 1rem 7rem;
+    padding: 1rem 1rem 2rem;
   }
 
   .header {

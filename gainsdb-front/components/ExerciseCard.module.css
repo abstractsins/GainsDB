@@ -2,9 +2,12 @@
      .card                     closed
      .card.active              open, showing the latest workout
      .card.active.withChart    open, with the chart below
-   ExerciseCard.tsx adds and removes .active and .withChart on click. */
+   ExerciseCard.tsx adds and removes .active and .withChart on click.
+   On desktop an open card covers its neighbours instead of moving them. */
 
 .card {
+  position: relative;
+  z-index: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -15,27 +18,72 @@
   border: 3px solid transparent;
   border-radius: var(--border-radius-popup);
   cursor: pointer;
+  /* Turns dark on an open card, to dim the rest of the page: no blur, and big
+     enough to cover everything around the card */
+  box-shadow: 0 0 0 200vmax transparent;
   transition:
     border 300ms ease,
     width 300ms ease,
-    min-height 300ms ease;
+    margin-right 300ms ease,
+    margin-left 300ms ease,
+    box-shadow 300ms ease,
+    /* A closing card sinks gradually: under a card that is opening, but still
+       over the rest */
+    z-index 300ms linear;
 }
 
 .card:hover {
   border-color: whitesmoke;
 }
 
+/* Exactly two closed cards wide, including the gap between them:
+   2 x 300px, plus one extra set of padding (30px), border (6px) and margin (30px) */
 .card.active {
-  z-index: 10;
-  width: 630px;
+  z-index: 50;
+  width: 666px;
+  /* Set in ExerciseCard.tsx when the open card is taller than it was closed */
+  margin-bottom: calc(15px - var(--extra-height, 0px));
+  box-shadow: 0 0 0 200vmax rgba(0, 0, 0, 0.35);
+  transition:
+    width 300ms ease,
+    margin-right 300ms ease,
+    margin-left 300ms ease,
+    box-shadow 300ms ease;
+}
+
+/* The negative margin cancels out the extra width (366px), so the card still
+   takes up one space and covers the card next to it. The last card in a row
+   opens to the left. */
+.card.active.openRight {
+  margin-right: -351px;
+}
+
+.card.active.openLeft {
+  margin-left: -351px;
 }
 
 .card.active:hover {
   border-color: transparent;
 }
 
-.card.active.withChart {
-  min-height: 630px;
+/* The chart opens in a panel that hangs below the card, over the next row,
+   so the other cards don't move. The panel is one row tall: a closed card
+   (236px) plus the gap (30px). */
+.card::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 7px); /* covers the card's rounded bottom corners */
+  right: -3px;
+  left: -3px;
+  height: 0;
+  background-color: inherit;
+  border-radius: 0 0 var(--border-radius-popup) var(--border-radius-popup);
+  transition: height 300ms ease;
+}
+
+.card.active.withChart::after {
+  height: 276px; /* 7px + 3px border + 266px */
+  box-shadow: 0 16px 16px rgba(0, 0, 0, 0.6);
 }
 
 /* Text colours that differ from categoryStyles */
@@ -48,9 +96,10 @@ li.other {
 
 .top {
   display: flex;
-  flex: 1;
+  flex: none;
   justify-content: space-between;
   width: 100%;
+  min-height: 200px;
 }
 
 .summary {
@@ -108,19 +157,15 @@ li.other {
   font-size: 12pt;
 }
 
-/* Bottom half: chart */
+/* Chart, on top of the panel */
 
 .chartArea {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  width: 100%;
-  height: 466px;
-}
-
-.chartBody {
-  width: 100%;
-  height: 95%;
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 15px;
+  left: 15px;
+  height: 251px;
 }
 
 .chartBackground {
@@ -135,18 +180,29 @@ li.other {
 @media (max-width: 768px) {
   .card,
   .card.active,
+  .card.active.openRight,
+  .card.active.openLeft,
   .card.active.withChart {
+    z-index: 0; /* nothing overlaps, and the category menu must stay on top */
     box-sizing: border-box;
     gap: 0.75rem;
     width: 100%;
     min-height: 6rem;
     margin: 0;
     padding: 0.75rem 1rem;
+    box-shadow: none;
+  }
+
+  /* One column, so the chart just makes the card taller */
+  .card::after {
+    display: none;
   }
 
   .top {
+    flex: 1;
     flex-direction: column;
     gap: 0.75rem;
+    min-height: 0;
   }
 
   .summary {
@@ -176,7 +232,8 @@ li.other {
   }
 
   .chartArea {
-    height: 20rem;
+    position: static;
+    height: 19rem;
   }
 }
 

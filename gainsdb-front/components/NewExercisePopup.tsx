@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { useWaiter } from "@/contexts/WaiterContext";
 import { WaiterMessage } from "./Waiter";
+import buttonStyles from "@/styles/buttons.module.css";
 import styles from "./exercises/ExercisePopup.module.css";
 
 interface Props {
@@ -103,7 +104,8 @@ export default function NewExercisePopup({ visible, onClose }: Props) {
       </div>
       <button
         type="button"
-        className={styles.closeButton}
+        className={`${buttonStyles.closeButton} ${styles.closeButton}`}
+        aria-label="Close"
         onClick={onClose}
       >
         <RiCloseLargeFill />

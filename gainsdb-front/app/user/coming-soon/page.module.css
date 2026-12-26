@@ -35,6 +35,6 @@ div.comingSoonPage {
 @media (max-width: 640px) {
   div.comingSoonPage {
     box-sizing: border-box;
-    padding-bottom: 100px;
+    padding-bottom: 2rem;
   }
 }

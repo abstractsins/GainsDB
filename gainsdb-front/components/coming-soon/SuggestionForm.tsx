@@ -96,39 +96,35 @@ export default function SuggestionForm({onSubmission}: Props) {
 
     return (
         <form className={styles.form} onSubmit={submissionHandler}>
-            <div className={styles.row}>
-                <input
-                    className={styles.name}
-                    type="text"
-                    name="name"
-                    placeholder="Name"
-                    maxLength={30}
-                    value={formData.name}
-                    onChange={handleChange}
-                />
-                <input
-                    className={`${styles.submit} ${validForm ? styles.valid : ''}`}
-                    disabled={!validForm}
-                    type="submit"
-                    value="Submit"
-                />
-                <input
-                    className={styles.clear}
-                    type="button"
-                    value="Clear"
-                    onClick={clearForm}
-                />
-            </div>
-            <div className={styles.row}>
-                <textarea
-                    className={styles.text}
-                    placeholder="300 character limit"
-                    maxLength={300}
-                    name="suggestion"
-                    value={formData.suggestion}
-                    onChange={handleChange}
-                />
-            </div>
+            <input
+                className={styles.name}
+                type="text"
+                name="name"
+                placeholder="Name"
+                maxLength={30}
+                value={formData.name}
+                onChange={handleChange}
+            />
+            <textarea
+                className={styles.text}
+                placeholder="300 character limit"
+                maxLength={300}
+                name="suggestion"
+                value={formData.suggestion}
+                onChange={handleChange}
+            />
+            <input
+                className={`${styles.submit} ${validForm ? styles.valid : ''}`}
+                disabled={!validForm}
+                type="submit"
+                value="Submit"
+            />
+            <input
+                className={styles.clear}
+                type="button"
+                value="Clear"
+                onClick={clearForm}
+            />
         </form>
     );
 }

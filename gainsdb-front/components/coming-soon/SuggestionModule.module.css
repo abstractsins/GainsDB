@@ -32,11 +32,13 @@
     max-height: 1000px;
     margin-top: 10px;
     margin-bottom: 10px;
+    padding: 14px;
   }
 }
 
 @media (max-width: 512px) {
   .title {
+    margin: 0;
     font-size: 14pt;
   }
 }

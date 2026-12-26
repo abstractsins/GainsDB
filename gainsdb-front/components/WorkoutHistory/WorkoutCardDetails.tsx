@@ -5,6 +5,7 @@ import { RiCloseFill } from "react-icons/ri";
 import { SetArr } from "@/types/types";
 import { useEffect } from "react";
 
+import buttonStyles from "@/styles/buttons.module.css";
 import categoryStyles from "@/styles/categoryStyles.module.css";
 import styles from "./WorkoutCardDetails.module.css";
 
@@ -43,7 +44,12 @@ export default function WorkoutCardDetails({
           {toTitleCase(exerciseName || undefined)}{" "}
         </span>
       )}
-      <button type="button" className={styles.closeButton} onClick={onClose}>
+      <button
+        type="button"
+        className={`${buttonStyles.closeButton} ${styles.closeButton}`}
+        onClick={onClose}
+        aria-label="Close"
+      >
         <RiCloseFill />
       </button>
       {/* <button onClick={onClose}>close</button> */}

@@ -20,15 +20,8 @@
 
 .closeButton {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  color: whitesmoke;
-  font-size: 26pt;
-}
-
-.closeButton:hover {
-  background-color: #bb54a1;
-  border-radius: 10px;
+  top: 15px;
+  right: 15px;
 }
 
 /* Enter New Exercise */

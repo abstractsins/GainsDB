@@ -29,6 +29,7 @@ import styles from "./layout.module.css";
 import globalStyles from "@/styles/globalStyles.module.css";
 import { ErrorProvider } from "@/contexts/ErrorContext";
 import SideNav from "@/components/nav/SideNav";
+import SideNavFooter from "@/components/nav/SideNavFooter";
 
 export default function DashboardLayout({
   children,
@@ -154,6 +155,7 @@ export default function DashboardLayout({
               onLinkClick={closeMenu}
             />
           </nav>
+          {isMobile && <SideNavFooter onLinkClick={closeMenu} />}
         </aside>
 
         {/* Main Content Area */}

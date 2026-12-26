@@ -3,7 +3,7 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef, use } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { normalizeDate } from "@/utils/utils";
 import ExerciseVolumeChart from "./ExerciseVolumeChart";
 import { useSession } from "next-auth/react";
@@ -61,6 +61,25 @@ interface Props {
   popupData: (popup: boolean, id: string) => void;
 }
 
+// Width of an open card on desktop, including padding and border
+const OPEN_CARD_WIDTH = 702;
+
+// Picks the side with room for the open card. With room on neither side
+// (one column), the card gets no class and opens in place.
+const setOpenDirection = (card: HTMLElement) => {
+  card.classList.remove(styles.openRight, styles.openLeft);
+  if (!card.parentElement) return;
+
+  const cardBox = card.getBoundingClientRect();
+  const listBox = card.parentElement.getBoundingClientRect();
+
+  if (cardBox.left + OPEN_CARD_WIDTH <= listBox.right) {
+    card.classList.add(styles.openRight);
+  } else if (cardBox.right - OPEN_CARD_WIDTH >= listBox.left) {
+    card.classList.add(styles.openLeft);
+  }
+};
+
 const ExerciseCard: React.FC<Props> = ({
   exercise,
   isExpanded: isThisExpanded,
@@ -79,6 +98,20 @@ const ExerciseCard: React.FC<Props> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const [logExerciseId, setLogExererciseId] = useState<string>("0");
   const [formattedData, setFormattedData] = useState<SetArr | null>([]);
+  const cardRef = useRef<HTMLLIElement>(null);
+  const closedHeight = useRef(0);
+
+  // Long names or many sets make the open card taller. The CSS subtracts the
+  // extra height from the bottom margin, so the rows below don't move.
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const extraHeight = isThisExpanded
+      ? Math.max(0, card.offsetHeight - closedHeight.current)
+      : 0;
+    card.style.setProperty("--extra-height", `${extraHeight}px`);
+  }, [isThisExpanded, loading, workoutData, formattedData]);
 
   useEffect(() => {
     if (!isThisExpanded) {
@@ -173,6 +206,8 @@ const ExerciseCard: React.FC<Props> = ({
       clickedLi.classList.remove(styles.active);
       return;
     } else {
+      closedHeight.current = clickedLi.offsetHeight;
+      setOpenDirection(clickedLi);
       clickedLi.classList.add(styles.active);
     }
 
@@ -243,6 +278,7 @@ const ExerciseCard: React.FC<Props> = ({
 
   return (
     <li
+      ref={cardRef}
       id={`${exercise?.id}`}
       data-name={`${exercise?.name.replace(/\s/g, "-")}`}
       className={`${styles.card} ${categoryStyles[category] ?? ""} ${styles[category] ?? ""}`}
@@ -299,10 +335,8 @@ const ExerciseCard: React.FC<Props> = ({
       </div>
       {isExpanded2 && (
         <div key={isExpanded2 ? "open" : "closed"} className={styles.chartArea}>
-          <div className={styles.chartBody}>
-            <div className={styles.chartBackground}>
-              {exercise && <ExerciseVolumeChart exerciseId={exercise.id} />}
-            </div>
+          <div className={styles.chartBackground}>
+            {exercise && <ExerciseVolumeChart exerciseId={exercise.id} />}
           </div>
         </div>
       )}

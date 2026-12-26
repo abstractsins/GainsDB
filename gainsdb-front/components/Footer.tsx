@@ -11,9 +11,17 @@ export default function Footer() {
   const { status } = useSession();
   const isAuthenticated = status === "authenticated";
   const isAboutPage = pathname === "/about";
+  // On mobile, these pages show the links in the side menu instead
+  const hasSideMenu = pathname?.startsWith("/user");
 
   return (
-    <footer className={styles.footerWrapper}>
+    <footer
+      className={
+        hasSideMenu
+          ? `${styles.footerWrapper} ${styles.hasSideMenu}`
+          : styles.footerWrapper
+      }
+    >
       {isAuthenticated && !isAboutPage && (
         <a
           onClick={() => signOut({ callbackUrl: "/" })}

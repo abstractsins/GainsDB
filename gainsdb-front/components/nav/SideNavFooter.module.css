@@ -1,0 +1,27 @@
+.links {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto; /* pushes the links to the bottom of the menu */
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--lightGray2);
+}
+
+.link {
+  padding: var(--padding-standard-2);
+  background: none;
+  border: none;
+  color: var(--silver-light);
+  font-family: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.link.corporateLink {
+  font-family: var(--roboto-slab);
+}
+
+.link:hover {
+  color: var(--footer-link-hover);
+}

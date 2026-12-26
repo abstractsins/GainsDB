@@ -1,74 +1,39 @@
 "use client";
 
-import { tourney } from "@/lib/fonts";
-
-import styles from "./page.module.css";
-import globalStyles from "@/styles/globalStyles.module.css";
-import buttonStyles from "@/styles/buttons.module.css";
-
-import { useState } from "react";
-import { WeightUnits } from "@/constants/weightsAndMeasures";
-import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { CompactScreenWidth } from "@/constants/generalConstants";
-
+import CurrentWeight from "@/components/body-weight/CurrentWeight";
 import LogWeight from "@/components/body-weight/LogWeight";
 import RollingWeightChart from "@/components/body-weight/RollingWeight";
-import CurrentWeight from "@/components/body-weight/CurrentWeight";
+
+import globalStyles from "@/styles/globalStyles.module.css";
+import styles from "./page.module.css";
 
 export default function BodyWeight() {
-  const isCompact = useMediaQuery(`(max-width: ${CompactScreenWidth}px)`);
-
   return (
-    <div id="body-weight-page" className={globalStyles.functionPage}>
+    <div
+      id="body-weight-page"
+      className={`${globalStyles.functionPage} ${styles.bodyWeightPage}`}
+    >
       <h1 className={globalStyles.pageHeader}>Body Weight</h1>
 
-      <div className={styles.pageContent}>
-        <div className={styles.currentWeightAndLoggingContainer}>
-          <div
-            className={`${styles.sectionContainer} ${styles.currentBodyWeightContainer}`}
-          >
-            <CurrentWeight />
-          </div>
+      {/* page.module.css places the sections, so the order changes with width */}
+      <div className={styles.sections}>
+        <section className={`${styles.section} ${styles.current}`}>
+          <CurrentWeight />
+        </section>
 
-          {!isCompact ? (
-            <div
-              className={`${styles.sectionContainer} ${styles.weightLoggingSectionContainer}`}
-            >
-              <LogWeight />
-            </div>
-          ) : (
-            <></>
-          )}
+        <section className={`${styles.section} ${styles.log}`}>
+          <LogWeight />
+        </section>
 
-          <div
-            className={`${styles.sectionContainer} ${styles.rollingWeightChart}`}
-          >
-            <RollingWeightChart />
-          </div>
-        </div>
+        <section className={`${styles.section} ${styles.rolling}`}>
+          <RollingWeightChart />
+        </section>
 
-        {isCompact ? (
-          <div
-            className={`${styles.sectionContainer} ${styles.weightLoggingSectionContainer}`}
-          >
-            <LogWeight />
-          </div>
-        ) : (
-          <></>
-        )}
-
-        <div className={styles.chartArea}>
-          <div
-            className={`${styles.sectionContainer} ${styles.chartContainer}`}
-          >
-            <h2 className={styles.sectionHeader}>Body Weight Chart</h2>
-          </div>
-        </div>
+        <section className={`${styles.section} ${styles.chart}`}>
+          <h2 className={styles.sectionHeader}>Body Weight Chart</h2>
+          <p className={styles.empty}>No weight logged yet.</p>
+        </section>
       </div>
     </div>
-
-    // show current weight
-
-    // add weight logging
   );
 }

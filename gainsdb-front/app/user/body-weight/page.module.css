@@ -1,82 +1,112 @@
-.currentWeightAndLoggingContainer {
-  display: flex;
-  gap: 2vw;
-  width: 100%;
-  align-items: stretch;
+/* Sections: placed by name, so each screen size can arrange them differently */
+
+.sections {
+  display: grid;
+  grid-template-areas:
+    "current log   rolling"
+    "chart   chart chart";
+  grid-template-columns: 0.75fr 2fr 1.2fr;
+  gap: 1.5rem;
+  width: min(75vw, calc(100vw - 300px)); /* 300px clears the sidebar */
 }
 
-.currentWeightAndLoggingContainer > .sectionContainer {
+.section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   min-width: 0;
+  padding: 1rem;
+  border: 1px solid;
+  border-radius: var(--border-radius-page-section);
 }
+
+.current {
+  grid-area: current;
+  border-color: var(--lower-body);
+}
+
+.log {
+  grid-area: log;
+  border-color: var(--core);
+}
+
+.rolling {
+  grid-area: rolling;
+  border-color: var(--other);
+}
+
+.chart {
+  grid-area: chart;
+  min-height: 400px;
+  border-color: var(--upper-body);
+}
+
+/* Shared by the sections */
 
 h2.sectionHeader {
+  margin: 0 0 1rem;
   font-weight: 400;
   font-size: 1.5rem;
 }
 
-.pageContent {
-  display: flex;
-  flex-direction: column;
-  gap: 4vh;
-  padding: var(--padding-standard-2);
-  width: 75vw;
-  min-width: 1200px;
+/* Message for a section with nothing to show */
+.empty {
+  margin: auto;
+  color: var(--lightGray1);
+  text-align: center;
 }
 
-.chartArea {
-  border: 1px solid var(--upper-body);
-  border-radius: var(--border-radius-page-section);
-}
-
-.sectionContainer {
-  padding: var(--padding-standard-2);
-  border-radius: var(--border-radius-page-section);
-}
-
-.weightLoggingSectionContainer {
-  flex: 2 1 0;
-  border: 1px solid var(--core);
-}
-
-.currentBodyWeightContainer {
-  flex: 0.75 1 0;
-  border: 1px solid var(--lower-body);
-}
-
-.chartContainer {
-  width: 100%;
-  min-height: 400px;
-}
-
-.inputsWrapper {
-  display: flex;
-  gap: 2vw;
-  margin: var(--margin-standard-1);
-}
-
-.rollingWeightChart {
-  flex: 1.2 1 0;
-  border: 1px solid var(--other);
-}
-
-#bodyWeightPage {
-  min-width: 1200px;
-}
-
-.currentBodyWeightContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 4vh;
-}
+/* Smaller screens: the form gets its own row */
 
 @media (max-width: 1500px) {
-  .pageContent {
-    min-width: unset;
+  .sections {
+    grid-template-areas:
+      "current rolling"
+      "log     log"
+      "chart   chart";
+    grid-template-columns: 1fr 1fr;
   }
 }
 
 @media (max-width: 1100px) {
-  .currentWeightAndLoggingContainer {
-    flex-direction: column;
+  .sections {
+    gap: 1rem;
+  }
+
+  .chart {
+    min-height: 300px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .sections {
+    width: 100%;
+    gap: 0.75rem;
+  }
+
+  .section {
+    padding: 0.75rem;
+  }
+
+  h2.sectionHeader {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  .chart {
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 512px) {
+  /* "div" makes this win over the shared page padding in globalStyles */
+  div.bodyWeightPage {
+    padding: 16px 14px 2rem;
+  }
+
+  .bodyWeightPage h1 {
+    margin: 0 0 0.5rem;
   }
 }

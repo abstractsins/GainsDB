@@ -4,7 +4,7 @@ export default function RollingWeightChart() {
   return (
     <>
       <h2 className={styles.sectionHeader}>Rolling</h2>
-      <div className={styles.rollingWeightWrapper}></div>
+      <p className={styles.empty}>No weight logged yet.</p>
     </>
   );
 }

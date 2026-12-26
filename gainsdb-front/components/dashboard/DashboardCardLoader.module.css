@@ -1,3 +1,9 @@
 .loaderText {
   font-size: 3rem;
 }
+
+@media (max-width: 768px) {
+  .loaderText {
+    font-size: 1.75rem;
+  }
+}

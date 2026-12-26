@@ -1,134 +1,119 @@
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import {
+  LineChart,
+  Line,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 import ExeToolTip from "@/components/ExeToolTip";
 import SkeletonRows from "@/components/SkeletonRows";
 import styles from "./ExerciseVolumeChart.module.css";
 
 interface VolumeHistory {
-    workout_date: string;
-    total_volume: string;
+  workout_date: string;
+  total_volume: number;
 }
 
 interface Props {
-    exerciseId: number;
+  exerciseId: number;
 }
 
+// "2025-02-08" or "2025-02-08T00:00:00.000Z" -> "02/08/25"
+const shortenedDate = (date: string) => {
+  const [year, month, day] = date.split("T")[0].split("-");
+  return `${month}/${day}/${year.slice(-2)}`;
+};
 
 export default function ExerciseVolumeChart({ exerciseId }: Props) {
-    const { data: session } = useSession(); // Ensure this is defined before use
-    const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
-    const [dataSet, setDataSet] = useState<VolumeHistory[]>([])
-    const token = session?.user?.authToken || localStorage.getItem("token");
-    const server = process.env.NEXT_PUBLIC_BACKEND;
-    const userId = session?.user?.id || localStorage.getItem("userId");
-    const [maxValue, setMaxValue] = useState<number>(0);
-    const [minValue, setMinValue] = useState<number>(0);
+  const { data: session } = useSession();
+  const [loading, setLoading] = useState(true);
+  const [message, setMessage] = useState<string | null>(null);
+  const [dataSet, setDataSet] = useState<VolumeHistory[]>([]);
+  const token = session?.user?.authToken || localStorage.getItem("token");
+  const server = process.env.NEXT_PUBLIC_BACKEND;
+  const userId = session?.user?.id || localStorage.getItem("userId");
 
-    if (!token) {
-        setError("No authentication session found. Please log in.");
-        return;
-    }
+  useEffect(() => {
+    let isCurrent = true; // Ignore the response if the card closes first
 
-    useEffect(() => {
-        let isMounted = true; // Prevents setting state if component unmounts
+    const fetchVolumeHistory = async () => {
+      setLoading(true);
+      setMessage(null);
 
-        if (exerciseId) fetchVolumeHistory(exerciseId);
+      try {
+        const response = await fetch(
+          `${server}/api/user/${userId}/exercises/${exerciseId}/volume-history`,
+          { headers: { Authorization: `Bearer ${token}` } },
+        );
 
-        return () => {
-            isMounted = false; // Cleanup to prevent state updates on unmounted components
-        };
-    }, [exerciseId])
-
-    const fetchVolumeHistory = async (exerciseId: number) => {
-        setLoading(true);
-
-        try {
-            const volumeHistory = await fetch(`${server}/api/user/${userId}/exercises/${exerciseId}/volume-history`, {
-                method: "GET",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                }
-            });
-
-            console.log('volumeHistory');
-
-            const data: VolumeHistory[] = await volumeHistory.json();
-
-            const dataRefined = data.map((workout) => {
-                return {
-                    'workout_date': shortenedDate(workout.workout_date),
-                    'total_volume': workout.total_volume.split('.')[0]
-                }
-            })
-
-            setDataSet(dataRefined);
-            setMaxValue(findMaxValue(dataRefined));
-            setMinValue(findMinValue(dataRefined));
-
-            console.dir(dataRefined);
-        } catch (err) {
-            console.log(err);
-        } finally {
-            setLoading(false);
+        // The backend sends 404 when the exercise has never been logged
+        if (response.status === 404) {
+          if (isCurrent) setMessage("No workout history yet.");
+          return;
         }
+        if (!response.ok) throw new Error(`Status ${response.status}`);
 
-    }
+        const data: VolumeHistory[] = await response.json();
+        if (!isCurrent) return;
 
-    const shortenedDate = (date: string) => {
-        const dateArr = date.split('T')[0].split('-');
-        const year = dateArr[0].slice(-2);
-        const month = dateArr[1];
-        const day = dateArr[2];
+        setDataSet(
+          data.map((workout) => ({
+            workout_date: shortenedDate(workout.workout_date),
+            total_volume: Math.trunc(Number(workout.total_volume)),
+          })),
+        );
+      } catch (err) {
+        console.error("Error loading volume history:", err);
+        if (isCurrent) setMessage("Couldn't load the chart.");
+      } finally {
+        if (isCurrent) setLoading(false);
+      }
+    };
 
-        return `${month}/${day}/${year}`;
-    }
+    fetchVolumeHistory();
 
-    const findMaxValue = (data: VolumeHistory[]) => {
-        let value = 0;
-        data.forEach((entry: VolumeHistory) => {
-            if (Number(entry.total_volume) > value) {
-                value = Number(entry.total_volume);
-            }
-        })
-        return value;
-    }
+    return () => {
+      isCurrent = false;
+    };
+  }, [exerciseId, server, token, userId]);
 
+  if (loading) return <SkeletonRows count={8} />;
+  if (message) return <p className={styles.message}>{message}</p>;
 
-    const findMinValue = (data: VolumeHistory[]) => {
-        let value = 100000;
-        data.forEach((entry: VolumeHistory) => {
-            if (Number(entry.total_volume) < value) {
-                value = Number(entry.total_volume);
-            }
-        })
-        return value;
-    }
+  const volumes = dataSet.map((workout) => workout.total_volume);
+  const yAxisRange = [
+    Math.max(0, Math.min(...volumes) - 200),
+    Math.max(...volumes) + 500,
+  ];
 
-    // if (loading) return <p>Loading chart...</p>;
-
-
-    return (
-        <>
-            {loading
-                ? <SkeletonRows count={8} />
-                : (<ResponsiveContainer className={styles.chart} width="100%" height="100%">
-                    <LineChart data={dataSet}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis
-                            dataKey="workout_date"
-                        />
-                        <YAxis
-                            dataKey="total_volume"
-                            domain={[minValue - 200, maxValue + 500]}
-                        />
-                        <Tooltip content={<ExeToolTip />} />
-                        <Line type="monotone" dataKey="total_volume" stroke="#8884d8" strokeWidth={2} />
-                    </LineChart>
-                </ResponsiveContainer>)
-            }
-        </>
-    );
+  return (
+    <div className={styles.chart}>
+      <ResponsiveContainer width="100%" height="100%">
+        <LineChart data={dataSet}>
+          <CartesianGrid strokeDasharray="3 3" stroke="var(--lightGray2)" />
+          <XAxis
+            dataKey="workout_date"
+            stroke="var(--lightGray1)"
+            tick={{ fill: "var(--silver-light)" }}
+          />
+          <YAxis
+            domain={yAxisRange}
+            stroke="var(--lightGray1)"
+            tick={{ fill: "var(--silver-light)" }}
+          />
+          <Tooltip content={<ExeToolTip />} />
+          <Line
+            type="monotone"
+            dataKey="total_volume"
+            stroke="#8884d8"
+            strokeWidth={2}
+          />
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
 }

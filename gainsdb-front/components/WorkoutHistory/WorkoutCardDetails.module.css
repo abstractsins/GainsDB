@@ -20,8 +20,6 @@
   position: absolute;
   top: 5px;
   right: 5px;
-  color: whitesmoke;
-  font-size: 26pt;
 }
 
 /* Sets */
@@ -57,20 +55,10 @@
 
 /* Core and cardio have light backgrounds, so they need dark text */
 
-.darkText .closeButton {
-  color: var(--black);
-}
-
 .darkText .setOrder,
 .darkText .times,
 .darkText .unit {
   color: var(--darkGray);
-}
-
-.details .closeButton:hover {
-  background-color: #bb54a1;
-  border-radius: 10px;
-  color: whitesmoke;
 }
 
 /* Inside an exercise card, where there is no category colour */
@@ -109,14 +97,6 @@
 
   .embedded .sets {
     flex-wrap: wrap;
-  }
-
-  .embedded .closeButton {
-    top: 0.5rem;
-    right: 0.5rem;
-    display: flex;
-    padding: 0.375rem;
-    font-size: 1.25rem;
   }
 }
 

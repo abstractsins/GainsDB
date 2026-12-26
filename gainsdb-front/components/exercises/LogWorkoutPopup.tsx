@@ -4,6 +4,7 @@ import { RiCloseLargeFill } from "react-icons/ri";
 import { useSession } from "next-auth/react";
 import { ReactHTMLElement, useState } from "react";
 import NewWorkoutFormContainer from "@/components/NewWorkoutFormContainer";
+import buttonStyles from "@/styles/buttons.module.css";
 import styles from "./ExercisePopup.module.css";
 
 interface Props {
@@ -29,7 +30,8 @@ export default function NewExercisePopup({ visible, onClose, exeId }: Props) {
       />
       <button
         type="button"
-        className={styles.closeButton}
+        className={`${buttonStyles.closeButton} ${styles.closeButton}`}
+        aria-label="Close"
         onClick={onClose}
       >
         <RiCloseLargeFill />

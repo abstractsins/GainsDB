@@ -1,3 +1,27 @@
+/* X in the corner of a popup or panel. Takes the text colour around it;
+   each component sets its own position. */
+.closeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--border-radius-text-input);
+  color: inherit;
+  font-size: 1.25rem;
+  opacity: 0.65;
+  cursor: pointer;
+}
+
+.closeButton:hover,
+.closeButton:focus-visible {
+  background-color: rgba(128, 128, 128, 0.3);
+  opacity: 1;
+}
+
 .submitButton {
   background-color: var(--action-button-enabled);
   padding: var(--padding-submit-button);
