@@ -16,6 +16,7 @@ yarn-error.log
 .DS_Store
 
 *.sql
+!gainsdb-back/prisma/**/*.sql
 
 # TypeScript cache
 *.tsbuildinfo
