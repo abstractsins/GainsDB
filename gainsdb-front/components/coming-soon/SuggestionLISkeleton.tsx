@@ -1,7 +1,9 @@
+import styles from "./SuggestionLI.module.css";
+
 export default function SuggestionSkeleton() {
 
     return (
-        <div className="suggestion-container skeleton"> </div>
+        <div className={`${styles.suggestion} ${styles.skeleton}`}> </div>
     );
 }
 

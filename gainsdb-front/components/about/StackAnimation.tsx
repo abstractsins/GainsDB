@@ -10,6 +10,9 @@ import { GiWeightLiftingUp } from "react-icons/gi";
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import styles from "./StackAnimation.module.css";
+
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -31,7 +34,7 @@ export default function StackAnimation() {
                 onCompleteParams: ['off'],
                 onComplete: toggleClouds
             })
-            .to('.sheet', {
+            .to(`.${styles.sheet}`, {
                 rotateX: '40deg',
                 y: '-150px',
                 duration: 1,
@@ -54,7 +57,7 @@ export default function StackAnimation() {
                 duration: 1,
                 ease: "power2.out"
             }, '<')
-            .to('.sheet', {
+            .to(`.${styles.sheet}`, {
                 rotateY: -40,
                 ease: "power1.out",
             }, '<2')
@@ -75,7 +78,7 @@ export default function StackAnimation() {
                 duration: 0.35,
                 ease: "bounce",
             }, '<')
-            .to('.sheet', {
+            .to(`.${styles.sheet}`, {
                 rotateY: 0,
                 rotateX: '0deg',
                 ease: "power1.out",
@@ -86,7 +89,7 @@ export default function StackAnimation() {
         tlRef.current = tl;
 
         ScrollTrigger.create({
-            trigger: '.animation-container',
+            trigger: `.${styles.animation}`,
             scroller: '#about-page',
             start: 'top bottom',
             end: 'bottom top',
@@ -107,14 +110,14 @@ export default function StackAnimation() {
 
             switch (i) {
                 case 'off':
-                    document.getElementsByClassName('active-cloud')[0]?.classList.add('hidden');
-                    document.getElementsByClassName('active-cloud')[0]?.classList.remove('glowPulse');
+                    document.getElementsByClassName('active-cloud')[0]?.classList.add(styles.hidden);
+                    document.getElementsByClassName('active-cloud')[0]?.classList.remove(styles.glowPulse);
                     document.getElementById(id)?.classList.toggle('active-cloud');
                     document.getElementById(other)?.classList.toggle('active-cloud');
                     break;
                 case 'on':
-                    document.getElementsByClassName('active-cloud')[0]?.classList.remove('hidden');
-                    document.getElementsByClassName('active-cloud')[0]?.classList.add('glowPulse');
+                    document.getElementsByClassName('active-cloud')[0]?.classList.remove(styles.hidden);
+                    document.getElementsByClassName('active-cloud')[0]?.classList.add(styles.glowPulse);
                     break;
             }
 
@@ -124,18 +127,18 @@ export default function StackAnimation() {
         function showSheetText(on: boolean) {
 
             const toggleById = (ids: string[], add: boolean) =>
-                ids.forEach(id => document.getElementById(id)?.classList.toggle('opaque', add));
+                ids.forEach(id => document.getElementById(id)?.classList.toggle(styles.opaque, add));
 
             const toggleBySelector = (selector: string, add: boolean) =>
-                document.querySelector(selector)?.classList.toggle('opaque', add);
+                document.querySelector(selector)?.classList.toggle(styles.opaque, add);
 
             const toggleAllBySelector = (selector: string, add: boolean) =>
                 document.querySelectorAll<HTMLElement>(selector)
-                    .forEach(el => el.classList.toggle('opaque', add));
+                    .forEach(el => el.classList.toggle(styles.opaque, add));
 
             toggleById(['sheet-text-3', 'sheet-text-2', 'sheet-text-1'], on);   // text layers
-            toggleBySelector('.pretext-container', !on);  // pre‑text
-            toggleAllBySelector('.sheet-icons-container', on);   // icon rows
+            toggleBySelector(`.${styles.logo}`, !on);  // pre‑text
+            toggleAllBySelector(`.${styles.sheetIcons}`, on);   // icon rows
         }
 
     }, []);
@@ -151,45 +154,45 @@ export default function StackAnimation() {
 
 
     return (
-        <div className="animation-container">
+        <div className={styles.animation}>
             {/* <input type='button' className="pause-btn" onClick={() => setPause(prev => !prev)} value={!pause ? '⏸️' : '▶️'} /> */}
 
-            <IoCloudUploadSharp className="cloud-icon glowPulse active-cloud" id="upload" />
-            <IoCloudDownloadSharp className="cloud-icon glowPulse hidden" id="download" />
+            <IoCloudUploadSharp className={`${styles.cloudIcon} ${styles.glowPulse} active-cloud`} id="upload" />
+            <IoCloudDownloadSharp className={`${styles.cloudIcon} ${styles.glowPulse} ${styles.hidden}`} id="download" />
 
-            <div className="sheet-container">
-                <div className="animation-layer sheet" id="sheet-1">
-                    <span className="sheet-text" id="sheet-text-1">Backend</span>
-                    <div className="sheet-icons-container">
-                        <SiExpress className="sheet-icon" />
-                        <SiPrisma className="sheet-icon" />
-                        <FaNodeJs className="sheet-icon" />
-                        <BiLogoPostgresql className="sheet-icon" />
+            <div className={styles.sheetContainer}>
+                <div className={styles.sheet} id="sheet-1">
+                    <span className={styles.sheetText} id="sheet-text-1">Backend</span>
+                    <div className={styles.sheetIcons}>
+                        <SiExpress className={styles.sheetIcon} />
+                        <SiPrisma className={styles.sheetIcon} />
+                        <FaNodeJs className={styles.sheetIcon} />
+                        <BiLogoPostgresql className={styles.sheetIcon} />
                     </div>
                 </div>
             </div>
-            <div className="sheet-container">
-                <div className="animation-layer sheet" id="sheet-2">
+            <div className={styles.sheetContainer}>
+                <div className={styles.sheet} id="sheet-2">
                     <div>
-                        <span className="sheet-text" id="sheet-text-2">Authentication</span>
+                        <span className={styles.sheetText} id="sheet-text-2">Authentication</span>
                     </div>
-                    <div className="sheet-icons-container" id="icons-container-2">
-                        <GoShieldLock className="sheet-icon" id="shield-lock" />
+                    <div className={`${styles.sheetIcons} ${styles.sheetIconsCentered}`}>
+                        <GoShieldLock className={styles.shieldIcon} />
                     </div>
                 </div>
             </div>
-            <div className="sheet-container">
-                <div className="animation-layer sheet" id="sheet-3">
-                    <span className="sheet-text" id="sheet-text-3">Frontend</span>
-                    <div className="pretext-container opaque">
-                        <GiWeightLiftingUp className="sheet-icon" />
-                        <span className="sheet-pretext" id="stack-text">GainsDB</span>
+            <div className={styles.sheetContainer}>
+                <div className={styles.sheet} id="sheet-3">
+                    <span className={styles.sheetText} id="sheet-text-3">Frontend</span>
+                    <div className={`${styles.logo} ${styles.opaque}`}>
+                        <GiWeightLiftingUp className={styles.sheetIcon} />
+                        <span className={styles.logoText}>GainsDB</span>
                     </div>
-                    <div className="sheet-icons-container">
-                        <FaReact className="sheet-icon" />
-                        <RiNextjsFill className="sheet-icon" />
-                        <BiLogoTypescript className="sheet-icon" />
-                        <RiJavascriptLine className="sheet-icon" />
+                    <div className={styles.sheetIcons}>
+                        <FaReact className={styles.sheetIcon} />
+                        <RiNextjsFill className={styles.sheetIcon} />
+                        <BiLogoTypescript className={styles.sheetIcon} />
+                        <RiJavascriptLine className={styles.sheetIcon} />
 
                     </div>
                 </div>

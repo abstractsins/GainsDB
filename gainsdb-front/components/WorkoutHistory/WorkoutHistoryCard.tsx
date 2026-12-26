@@ -6,6 +6,8 @@ import WorkoutCardGlance from "./WorkoutCardGlance";
 import WorkoutCardDetails from "./WorkoutCardDetails";
 import WorkoutSplitGraphic from "./WorkoutSplitGraphic";
 
+import styles from "./WorkoutHistoryCard.module.css";
+
 interface Props {
   id: string;
   date: string;
@@ -49,9 +51,9 @@ export default function WorkoutHistoryCard({ id, date, workout }: Props) {
   };
 
   return (
-    <li className="workout-card" id={id}>
-      <div className="workout-card-header">
-        <span className="day">
+    <li className={styles.card} id={id}>
+      <div className={styles.header}>
+        <span className={styles.day}>
           {dayOfWeek(date)} {normalizeDate(date, false)}
         </span>
         <WorkoutSplitGraphic exercises={workout.exercises} />

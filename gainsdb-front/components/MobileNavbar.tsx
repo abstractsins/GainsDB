@@ -63,14 +63,16 @@ export default function Navbar({ sidebar }: Props) {
       )}
 
       {username ? (
-        <div className="hamburger-menu-container" onClick={menuSlide}>
+        <div
+          // user/layout.tsx looks for "hamburger-menu-container"
+          className={`hamburger-menu-container ${styles.menuButton}`}
+          onClick={menuSlide}
+        >
           {" "}
           <RxHamburgerMenu className={styles.menuIcon} />{" "}
         </div>
       ) : (
-        <Link className="link" href="/">
-          Login
-        </Link>
+        <Link href="/">Login</Link>
       )}
     </header>
   );

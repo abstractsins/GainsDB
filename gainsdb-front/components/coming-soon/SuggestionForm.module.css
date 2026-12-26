@@ -1,0 +1,122 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .form {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+}
+
+/* Fields */
+
+.name {
+  flex: 1 1 220px;
+  width: 230px;
+  min-width: 180px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+}
+
+.text {
+  display: flex;
+  width: 100%;
+  height: 125px;
+  min-height: 140px;
+  margin: 0;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+  resize: vertical;
+}
+
+/* Buttons */
+
+.submit {
+  min-width: 110px;
+  height: 48px;
+  margin: 0;
+  padding: 10px;
+  background-color: lightgray;
+  border-radius: 8px;
+  color: gray;
+  font-size: 1.1rem;
+  line-height: 1;
+  text-align: center;
+  transition: background-color 300ms ease;
+}
+
+.clear {
+  display: flex;
+  justify-content: center;
+  width: 100px;
+  min-width: 110px;
+  height: 48px;
+  margin: 0;
+  padding: 10px;
+  background-color: lightblue;
+  border-radius: 8px;
+  color: black;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+}
+
+.submit.valid {
+  background-color: lightgreen;
+  color: black;
+  cursor: pointer;
+}
+
+.submit.valid:hover {
+  background-color: lightseagreen;
+}
+
+.submit.valid:active {
+  background-color: seagreen;
+}
+
+.clear:hover {
+  background-color: lightskyblue;
+  transition: background-color 300ms ease;
+}
+
+.clear:active {
+  background-color: rgb(67, 183, 230);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .submit {
+    min-width: 90px;
+    height: 40px;
+    font-size: 10pt;
+  }
+
+  .clear {
+    min-width: 90px;
+    height: 40px;
+    font-size: 10pt;
+  }
+}

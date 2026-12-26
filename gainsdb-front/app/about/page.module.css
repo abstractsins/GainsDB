@@ -1,0 +1,76 @@
+/* Scrolling page. Each section snaps to the centre of the screen. */
+
+.page {
+  position: relative;
+  display: block;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: 0;
+  scroll-behavior: smooth;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 220px;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  padding: 0 20px 200px;
+  will-change: transform;
+}
+
+.sectionContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  scroll-snap-align: center;
+}
+
+@media (max-width: 512px) {
+  .page {
+    width: 100vw;
+    overflow-y: scroll;
+  }
+}
+
+/* Parallax background, moved by page.tsx on scroll */
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -10;
+  width: 200vw;
+  height: 100vh;
+  background-image: url("/bg1.webp");
+  background-repeat: no-repeat;
+  background-size: 120% auto;
+  will-change: transform;
+}
+
+@media (max-width: 760px) {
+  .background {
+    background-size: 200%;
+  }
+}
+
+@media (max-width: 610px) {
+  .background {
+    background-size: 250%;
+  }
+}
+
+@media (max-width: 512px) {
+  .background {
+    width: 100vw;
+    background-position: top;
+  }
+}

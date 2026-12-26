@@ -1,0 +1,40 @@
+/* "div" makes this win over the shared page padding in globalStyles */
+
+div.comingSoonPage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0 auto;
+}
+
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (max-width: 1320px) {
+  .features {
+    align-items: center;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  div.comingSoonPage {
+    width: 640px;
+  }
+}
+
+@media (max-width: 748px) {
+  div.comingSoonPage {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  div.comingSoonPage {
+    box-sizing: border-box;
+    padding-bottom: 100px;
+  }
+}

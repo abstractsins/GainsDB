@@ -2,6 +2,8 @@ import WorkoutHistoryCard from "./WorkoutHistoryCard";
 import { WorkoutsObj } from "@/types/types";
 import { useMemo, memo } from "react";
 
+import styles from "./WorkoutHistoryList.module.css";
+
 interface Props {
   workoutsObj: WorkoutsObj | undefined;
 }
@@ -15,7 +17,7 @@ function WorkoutHistoryList({ workoutsObj }: Props) {
     }
 
     return (
-      <ul className="history">
+      <ul className={styles.workoutList}>
         {workoutsObj.dates.map((date, i) => {
           const workout = workoutsObj[date];
           if (!workout || typeof workout !== "object" || !("id" in workout))

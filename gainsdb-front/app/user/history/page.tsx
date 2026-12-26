@@ -11,6 +11,7 @@ import Pagination from "@/components/WorkoutHistory/Pagination";
 import { toTitleCase } from "@/utils/utils";
 
 import globalStyles from "@/styles/globalStyles.module.css";
+import styles from "./page.module.css";
 
 export default function History() {
   const {
@@ -46,17 +47,20 @@ export default function History() {
   }, [page, totalPages, setPage]);
 
   return (
-    <div id="history-page" className={globalStyles.functionPage}>
-      <div className="page-header">
-        <h1 className="page-header">Workout History</h1>
+    <div
+      id="history-page"
+      className={`${globalStyles.functionPage} ${styles.historyPage}`}
+    >
+      <div className={styles.pageHeader}>
+        <h1 className={`${globalStyles.pageHeader} ${styles.title}`}>Workout History</h1>
 
         {/* Timeframe Selector */}
-        <div className="timeframe-filter">
-          <label className="timeframe">Timeframe:</label>
+        <div className={styles.timeframeFilter}>
+          <label className={styles.timeframeLabel}>Timeframe:</label>
           <select
             value={timeframe}
             onChange={onTimeChange}
-            className="bg-gray-800 text-white p-2 rounded"
+            className={styles.timeframeSelect}
           >
             <option value="all">All</option>
             <option value="1w">1 Week</option>
@@ -66,7 +70,7 @@ export default function History() {
             <option value="5w">5 Weeks</option>
             <option value="6w">6 Weeks</option>
           </select>
-          <span className="timeframe">
+          <span className={styles.timeframeSummary}>
             {timeframe !== "all"
               ? `You logged ${totalWorkouts || 0} workout${totalWorkouts !== 1 ? "s" : ""} ${activeCategoryWorkouts && activeCategoryWorkouts !== "all" ? "with " + toTitleCase(activeCategoryWorkouts.replace(/-/g, " ")) + " exercises" : ""} in the last ${HRTimeframe || "2 weeks"}!`
               : `Total workouts logged: ${totalWorkouts}`}

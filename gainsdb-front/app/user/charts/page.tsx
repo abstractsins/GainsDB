@@ -1,15 +1,16 @@
 import Image from "next/image";
 import weightsImg from "@/public/weights.webp"
-import { tourney } from "@/lib/fonts";
+import globalStyles from "@/styles/globalStyles.module.css";
+import styles from "./page.module.css";
 
 export default function Charts() {
     return (
         <div id="charts-page">
-            <h1 className="page-header">Charts</h1>
-            <span className={`${tourney.className} coming-soon`}>Coming Soon!</span>
-            <div className="image-container-coming-soon">
+            <h1 className={globalStyles.pageHeader}>Charts</h1>
+            <span className={styles.comingSoon}>Coming Soon!</span>
+            <div className={styles.imageContainer}>
                 <Image
-                    className="coming-soon-img"
+                    className={styles.image}
                     src={weightsImg}
                     alt="closeup of barbell weight"
                     width={800}

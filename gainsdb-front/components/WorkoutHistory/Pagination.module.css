@@ -1,0 +1,25 @@
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.pageButton {
+  width: 100px;
+  padding: 0.25rem 0.75rem;
+  background-color: rgb(75, 85, 99);
+  color: white;
+  border-radius: 0.25rem;
+}
+
+.pageButton:disabled {
+  opacity: 0.5;
+}
+
+.pageReadout {
+  display: flex;
+  align-items: center;
+  margin: 5px;
+  color: white;
+}

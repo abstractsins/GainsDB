@@ -1,0 +1,129 @@
+/* The two popups on the exercises page: "Enter New Exercise" and "Log a set" */
+
+.overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  overflow-y: auto;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: var(--darkGray);
+  border-radius: 20px;
+  filter: drop-shadow(20px 20px 10px #0000009f);
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  color: whitesmoke;
+  font-size: 26pt;
+}
+
+.closeButton:hover {
+  background-color: #bb54a1;
+  border-radius: 10px;
+}
+
+/* Enter New Exercise */
+
+.newExercise {
+  width: 650px;
+  padding: 30px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-family: var(--oswald);
+  font-size: 32pt;
+}
+
+.nameInput {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 15px 0;
+  padding: 10px 15px;
+  background-color: var(--black);
+  border-radius: 7px;
+  color: whitesmoke;
+  font-size: 16pt;
+}
+
+.nameInput:focus {
+  background-color: rgb(40, 40, 40);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.submitButton {
+  width: 150px;
+  height: 75px;
+  border-radius: 10px;
+  font-size: 14pt;
+  font-weight: 600;
+}
+
+/* Log a set */
+
+.logWorkout {
+  width: max-content;
+  height: max-content;
+}
+
+.logWorkoutTitle {
+  padding: 30px;
+  font-family: var(--oswald);
+  font-size: 32pt;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .popup.newExercise {
+    top: 5rem;
+    right: 1rem;
+    left: 1rem;
+    transform: none;
+    box-sizing: border-box;
+    width: auto;
+    max-width: 30rem;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+
+  .title {
+    margin: 0 3rem 0.5rem 0;
+    font-size: 1.75rem;
+  }
+
+  .submitButton {
+    height: 3.25rem;
+  }
+}
+
+@media (max-width: 512px) {
+  .popup.logWorkout {
+    left: 0;
+    transform: none;
+    width: 100%;
+  }
+
+  .logWorkoutTitle {
+    padding-bottom: 0;
+    font-size: 2rem;
+  }
+}

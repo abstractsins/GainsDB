@@ -1,0 +1,140 @@
+/* Category filter on the exercises and history pages.
+   Desktop shows a row of filters. At 768px and below, ExercisesLegend.tsx
+   shows a "Sort by Category" button that opens the same filters in a menu. */
+
+.legend {
+  display: flex;
+  justify-content: space-around;
+  min-width: 600px;
+  max-width: 900px;
+  margin: 15px 0;
+}
+
+/* One filter: coloured square and name */
+
+.filter {
+  display: flex;
+  align-items: center;
+  padding: 5px 15px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background-color: rgb(56, 56, 56);
+  border-radius: 8px;
+}
+
+.filter:active,
+.filter.active {
+  background-color: darkgray;
+  border-radius: 8px;
+  color: black;
+}
+
+/* "All" is never highlighted */
+.filter.all.active {
+  background-color: unset;
+  color: whitesmoke;
+}
+
+.square {
+  width: 20px;
+  height: 20px;
+  margin: 5px;
+  border-radius: 4px;
+}
+
+.all .square {
+  background-color: whitesmoke;
+}
+
+@media (max-width: 1000px) {
+  .filter {
+    padding: 5px;
+    font-size: 10pt;
+  }
+}
+
+/* Mobile: button, clear button and menu */
+
+.mobileLegend {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.sortButton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: 3rem;
+  padding: 0 10px;
+  background-color: rgb(31, 41, 55);
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sortButton:active {
+  background-color: darkgray;
+}
+
+.sortIcon {
+  margin: 0.5rem;
+  font-size: 18pt;
+}
+
+.clearButton {
+  box-sizing: border-box;
+  width: 6rem;
+  height: 3rem;
+  padding: 0;
+  background-color: lightblue;
+  border-radius: 8px;
+  color: black;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.clearButton.inactive {
+  background-color: lightgray;
+  color: gray;
+}
+
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  display: none;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  background-color: rgb(60, 60, 60);
+  border-radius: 8px;
+}
+
+.menu.open {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .legend {
+    position: relative;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0.75rem 0;
+  }
+
+  .filter {
+    padding: 0.5rem;
+    font-size: 1rem;
+  }
+}

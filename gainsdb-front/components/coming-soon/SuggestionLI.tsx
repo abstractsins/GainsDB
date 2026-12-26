@@ -1,5 +1,7 @@
 import { normalizeDate } from "@/utils/utils";
 
+import styles from "./SuggestionLI.module.css";
+
 interface Props {
     id: string;
     date: string;
@@ -12,12 +14,12 @@ export default function Suggestion({ id, date, name, suggestion }: Props) {
     date = normalizeDate(date, false);
 
     return (
-        <div className="suggestion-container" id={id}>
-            <div className="header">
-                <span className="username">{name}</span>
-                <span className="date">{date}</span>
+        <div className={styles.suggestion} id={id}>
+            <div className={styles.header}>
+                <span className={styles.username}>{name}</span>
+                <span className={styles.date}>{date}</span>
             </div>
-            <div className="suggestion-body">
+            <div>
                 <p>{suggestion}</p>
             </div>
         </div>

@@ -32,7 +32,7 @@ export default function NewWorkout() {
 
   return (
     <div id="new-workout-page" className={globalStyles.functionPage}>
-      <h1 className="page-header">Record a Set!</h1>
+      <h1 className={globalStyles.pageHeader}>Record a Set!</h1>
       <NewWorkoutFormContainer
         visible={true}
         onClose={null}

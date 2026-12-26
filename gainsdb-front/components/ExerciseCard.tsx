@@ -19,6 +19,10 @@ import {
 } from "@/constants/fetchConstants";
 import { ErrorKey, useErrorReporter } from "@/contexts/ErrorContext";
 
+import SkeletonRows from "./SkeletonRows";
+import categoryStyles from "@/styles/categoryStyles.module.css";
+import styles from "./ExerciseCard.module.css";
+
 interface Exercise {
   id: number;
   name: string;
@@ -121,99 +125,89 @@ const ExerciseCard: React.FC<Props> = ({
   const handleClick = async (e: React.MouseEvent<HTMLElement>) => {
     console.log(`${exercise?.name} clicked`);
 
-    if ((e.target as HTMLElement).closest(".exe-card-bottom")) {
+    // Clicks on the chart shouldn't close the card
+    if ((e.target as HTMLElement).closest(`.${styles.chartArea}`)) {
       e.stopPropagation();
       return;
     }
 
     setIsExpanded2(false);
 
-    if (
-      !(e.target as HTMLElement).classList.contains("click-for-more") &&
-      !(e.target as HTMLElement).classList.contains("exe-card-bottom") &&
-      !(e.target as HTMLElement).classList.contains("greater-chart-area") &&
-      !(e.target as HTMLElement).classList.contains("exe-card-bottom-body") &&
-      !(e.target as HTMLElement).classList.contains(
-        "exe-card-bottom-header-text",
-      ) &&
-      !(e.target as HTMLElement).classList.contains("exe-card-bottom-header")
-    ) {
-      setLoading(true);
+    setLoading(true);
 
-      const clickedLi = e.currentTarget;
+    const clickedLi = e.currentTarget;
 
-      setTimeout(function () {
-        clickedLi.scrollIntoView({ behavior: "smooth", block: "start" });
-        // document.body.style.transform = 'translateY(0)';
-      }, 300);
+    setTimeout(function () {
+      clickedLi.scrollIntoView({ behavior: "smooth", block: "start" });
+      // document.body.style.transform = 'translateY(0)';
+    }, 300);
 
-      const name = clickedLi?.getAttribute("data-name")
-        ? `${clickedLi.getAttribute("data-name")}`
-        : "null";
-      setLogExererciseId(name);
+    const name = clickedLi?.getAttribute("data-name")
+      ? `${clickedLi.getAttribute("data-name")}`
+      : "null";
+    setLogExererciseId(name);
 
-      clickedLi.classList.remove("expand2");
+    clickedLi.classList.remove(styles.withChart);
 
-      if (isExpanded) {
-        setExpandedExerciseId(null);
-        setIsExpanded(false);
-        setIsExpanded2(false);
-        console.log(clickedLi);
-        clickedLi.classList.toggle("active");
-        return;
-      } else {
-        // console.log(`setExpandedExerciseId(null);`);
-        setIsExpanded(true);
-        setExpandedExerciseId(null);
-        if (exercise) setTimeout(() => setExpandedExerciseId(exercise.id), 300);
-      }
-
-      // Remove 'active' class from all sibling <li> elements
-      document
-        .querySelectorAll(".exercise-card.active")
-        .forEach((el) => el.classList.remove("active"));
-
-      if (exercise && Number(setExpandedExerciseId) == exercise.id) {
-        setExpandedExerciseId(null);
-        clickedLi.classList.remove("active");
-        return;
-      } else {
-        clickedLi.classList.add("active");
-      }
-
-      if (exercise) {
-        const response = await fetch(
-          `${server}/api/user/${userId}/exercises/${exercise.id}/latest-workout`,
-          {
-            method: FetchMethods.GET,
-            headers: {
-              ...ContentTypeAppJson,
-              Authorization: `Bearer ${token}`,
-            },
-          },
-        );
-
-        if (!response.ok) {
-          handleResponseError({
-            response: response as ResponseLikeObject,
-            key: ErrorKey.LatestWorkout,
-            exercise: exercise.name,
-          });
-
-          return;
-        }
-
-        const data: LatestWorkoutResponse = await response.json();
-        const mappedData = mapWorkoutToLocalObj(data);
-
-        setWorkoutData(mappedData);
-
-        setFormattedData(
-          data.map((set: WorkoutSet) => [set.set_order, set.weight, set.reps]),
-        );
-      }
-      setLoading(false);
+    if (isExpanded) {
+      setExpandedExerciseId(null);
+      setIsExpanded(false);
+      setIsExpanded2(false);
+      console.log(clickedLi);
+      clickedLi.classList.toggle(styles.active);
+      return;
+    } else {
+      // console.log(`setExpandedExerciseId(null);`);
+      setIsExpanded(true);
+      setExpandedExerciseId(null);
+      if (exercise) setTimeout(() => setExpandedExerciseId(exercise.id), 300);
     }
+
+    // Remove 'active' class from all sibling <li> elements
+    document
+      .querySelectorAll(`.${styles.card}.${styles.active}`)
+      .forEach((el) => el.classList.remove(styles.active));
+
+    if (exercise && Number(setExpandedExerciseId) == exercise.id) {
+      setExpandedExerciseId(null);
+      clickedLi.classList.remove(styles.active);
+      return;
+    } else {
+      clickedLi.classList.add(styles.active);
+    }
+
+    if (exercise) {
+      const response = await fetch(
+        `${server}/api/user/${userId}/exercises/${exercise.id}/latest-workout`,
+        {
+          method: FetchMethods.GET,
+          headers: {
+            ...ContentTypeAppJson,
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      if (!response.ok) {
+        handleResponseError({
+          response: response as ResponseLikeObject,
+          key: ErrorKey.LatestWorkout,
+          exercise: exercise.name,
+        });
+
+        return;
+      }
+
+      const data: LatestWorkoutResponse = await response.json();
+      const mappedData = mapWorkoutToLocalObj(data);
+
+      setWorkoutData(mappedData);
+
+      setFormattedData(
+        data.map((set: WorkoutSet) => [set.set_order, set.weight, set.reps]),
+      );
+    }
+    setLoading(false);
   };
 
   const moreClickHandler = async (e: React.MouseEvent<HTMLButtonElement>) => {
@@ -223,10 +217,10 @@ const ExerciseCard: React.FC<Props> = ({
       console.log((e.target as HTMLElement).closest("li"));
 
       const clickedLi = (e.target as HTMLElement).closest("li");
-      if ((clickedLi as HTMLElement).classList.contains("expand2")) {
-        (clickedLi as HTMLElement).classList.remove("expand2");
+      if ((clickedLi as HTMLElement).classList.contains(styles.withChart)) {
+        (clickedLi as HTMLElement).classList.remove(styles.withChart);
       } else {
-        (clickedLi as HTMLElement).classList.add("expand2");
+        (clickedLi as HTMLElement).classList.add(styles.withChart);
       }
 
       if (isExpanded2) {
@@ -239,50 +233,38 @@ const ExerciseCard: React.FC<Props> = ({
     }
   };
 
-  function SkeletonLoader() {
-    return (
-      <div className="set-list-skeleton">
-        <div className="skeleton-row animate-pulse"></div>
-        <div className="skeleton-row animate-pulse"></div>
-        <div className="skeleton-row animate-pulse"></div>
-        <div className="skeleton-row animate-pulse"></div>
-        <div className="skeleton-row animate-pulse"></div>
-      </div>
-    );
-  }
-
   const launchPopupLog = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
     event.preventDefault();
     popupData(true, logExerciseId);
   };
 
+  const category = exercise?.category ?? "";
+
   return (
     <li
       id={`${exercise?.id}`}
       data-name={`${exercise?.name.replace(/\s/g, "-")}`}
-      className={`exercise-card ${exercise?.category}`}
+      className={`${styles.card} ${categoryStyles[category] ?? ""} ${styles[category] ?? ""}`}
       onClick={handleClick}
     >
-      <div className="exe-card-top">
-        <div className="exe-card-left">
-          <h2 className="exercise-list text-xl">
-            {toTitleCase(exercise?.name)}
-          </h2>
+      <div className={styles.top}>
+        <div className={styles.summary}>
+          <h2 className={styles.name}>{toTitleCase(exercise?.name)}</h2>
           {isThisExpanded && (
-            <div className="expansion-button-container">
+            <div className={styles.buttons}>
               <button
-                className={`direct-log`}
+                className={styles.button}
                 onClick={launchPopupLog}
               >{`Log`}</button>
               <button
-                className={`${workoutData ? "" : "disabled"} click-for-more`}
+                className={styles.button}
                 onClick={moreClickHandler}
               >{`${isExpanded2 ? "Less..." : "Chart..."}`}</button>
             </div>
           )}
           {/* //! for non logged exercises */}
-          <span className="text-[12pt]">
+          <span className={styles.lastLogged}>
             {exercise && formattedData ? (
               <>Last logged: {normalizeDate(exercise.last_logged_date, true)}</>
             ) : (
@@ -292,9 +274,9 @@ const ExerciseCard: React.FC<Props> = ({
         </div>
 
         {isThisExpanded && (
-          <div className="expanded-lvl-1">
+          <div className={styles.latestWorkout}>
             {loading ? (
-              <SkeletonLoader />
+              <SkeletonRows count={5} />
             ) : workoutData ? (
               <>
                 {exercise && (
@@ -316,10 +298,9 @@ const ExerciseCard: React.FC<Props> = ({
         )}
       </div>
       {isExpanded2 && (
-        <div key={isExpanded2 ? "open" : "closed"} className="exe-card-bottom">
-          <div className="exe-card-bottom-header"></div>
-          <div className="exe-card-bottom-body">
-            <div className="greater-chart-area">
+        <div key={isExpanded2 ? "open" : "closed"} className={styles.chartArea}>
+          <div className={styles.chartBody}>
+            <div className={styles.chartBackground}>
               {exercise && <ExerciseVolumeChart exerciseId={exercise.id} />}
             </div>
           </div>

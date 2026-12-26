@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 import { useWaiter } from "@/contexts/WaiterContext";
 import { WaiterMessage } from "./Waiter";
+import styles from "./exercises/ExercisePopup.module.css";
 
 interface Props {
   visible: boolean;
@@ -74,15 +75,15 @@ export default function NewExercisePopup({ visible, onClose }: Props) {
   }, [waiting]);
 
   return (
-    <div className="popup" id="new-exercise-popup">
-      <div className="popup-header-container">
-        <h2 className="popup-header">Enter New Exercise</h2>
+    <div className={`${styles.popup} ${styles.newExercise}`}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>Enter New Exercise</h2>
         <span>You will only see your own exercises</span>
       </div>
       <form onSubmit={submitNewExercise}>
         <input
           type="text"
-          className="new-exercise-name"
+          className={styles.nameInput}
           id="new-exercise-name"
           required
           autoFocus
@@ -90,11 +91,10 @@ export default function NewExercisePopup({ visible, onClose }: Props) {
           onChange={inputHandler}
         />
       </form>
-      <div className="popup-footer">
+      <div className={styles.footer}>
         <button
           type="submit"
-          className={`${entryValue && !waiting ? "active" : ""} popup-button`}
-          id="submit-button"
+          className={styles.submitButton}
           disabled={waiting}
           onClick={submitNewExercise}
         >
@@ -103,8 +103,7 @@ export default function NewExercisePopup({ visible, onClose }: Props) {
       </div>
       <button
         type="button"
-        className="popup-button"
-        id="cancel-button"
+        className={styles.closeButton}
         onClick={onClose}
       >
         <RiCloseLargeFill />

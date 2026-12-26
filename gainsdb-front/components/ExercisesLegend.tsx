@@ -1,6 +1,9 @@
 import { useEffect, useState, useRef } from "react";
 import { MdOutlineSort } from "react-icons/md";
 
+import categoryStyles from "@/styles/categoryStyles.module.css";
+import cardStyles from "./ExerciseCard.module.css";
+import styles from "./ExercisesLegend.module.css";
 
 interface ExerciseLegendProps {
     activeCategoryOverride: string | null;
@@ -33,8 +36,8 @@ export default function ExercisesLegend({ activeCategoryOverride, onCategorySele
         setActiveCategory(prev => (prev === normalizedCat ? null : normalizedCat));
         console.log(normalizedCat);
         onCategorySelect(normalizedCat);
-        document.querySelectorAll(".exercise-card.active").forEach((el) => {
-            el.classList.remove("active");
+        document.querySelectorAll(`.${cardStyles.card}.${cardStyles.active}`).forEach((el) => {
+            el.classList.remove(cardStyles.active);
         });
         onResetExpansion();
         setLegendVisible(false);
@@ -62,46 +65,42 @@ export default function ExercisesLegend({ activeCategoryOverride, onCategorySele
         };
     }, [isLegendVisible]);
 
+    const filters = categories.map((category) => {
+        const name = normalizedCategory(category);
+
+        return (
+            <div
+                key={category}
+                className={`${styles.filter} ${styles[name] ?? ""} ${activeCategory === name ? styles.active : ""}`}
+                onClick={() => handleClick(category)}
+            >
+                <div className={`${styles.square} ${categoryStyles[name] ?? ""}`}></div>
+                <div>{category}</div>
+            </div>
+        );
+    });
+
     return (
-        <div className="exercises-legend">
+        <div className={styles.legend}>
             {isMobile
                 ? (
-                    <div className="mobile-legend" ref={legendRef}>
-                        <label className="sort" onClick={sortMenu}>
+                    <div className={styles.mobileLegend} ref={legendRef}>
+                        <label className={styles.sortButton} onClick={sortMenu}>
                             Sort by Category
-                            <MdOutlineSort className="m-2 text-[18pt]" />
+                            <MdOutlineSort className={styles.sortIcon} />
                         </label>
-                        <input onClick={() => handleClick('all')} disabled={!activeCategory} className={`${activeCategory && activeCategory !== 'all' ? '' : 'inactive'} clear-button`} type="button" value="Clear" />
-                        <div
-                            className={`${isLegendVisible ? 'active' : ''} mobile-legend-popout`}
-                        >
-                            {categories.map((category) => (
-                                <div
-                                    key={category}
-                                    id={`${normalizedCategory(category)}-legend`}
-                                    className={`exercises-legend-filter ${activeCategory === normalizedCategory(category) ? "active" : ""}`}
-                                    onClick={() => handleClick(category)}
-                                >
-                                    <div className="exercises-legend-square" id={`${normalizedCategory(category)}-square`}></div>
-                                    <div className="legend-label">{category}</div>
-                                </div>
-                            ))}
+                        <input
+                            onClick={() => handleClick('all')}
+                            disabled={!activeCategory}
+                            className={`${styles.clearButton} ${activeCategory && activeCategory !== 'all' ? '' : styles.inactive}`}
+                            type="button"
+                            value="Clear"
+                        />
+                        <div className={`${styles.menu} ${isLegendVisible ? styles.open : ''}`}>
+                            {filters}
                         </div>
                     </div>
-                ) : (
-                    categories.map((category) => (
-                        <div
-                            key={category}
-                            id={`${normalizedCategory(category)}-legend`}
-                            className={`exercises-legend-filter ${activeCategory === normalizedCategory(category) ? "active" : ""}`}
-                            onClick={() => handleClick(category)}
-                        >
-                            <div className="exercises-legend-square" id={`${normalizedCategory(category)}-square`}></div>
-                            <div className="legend-label">{category}</div>
-                        </div>
-                    ))
-
-                )
+                ) : filters
             }
         </div>
     );

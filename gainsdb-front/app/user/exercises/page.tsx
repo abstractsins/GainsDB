@@ -18,6 +18,8 @@ import {
 import { ErrorKey, useErrorReporter } from "@/contexts/ErrorContext";
 
 import globalStyles from "@/styles/globalStyles.module.css";
+import popupStyles from "@/components/exercises/ExercisePopup.module.css";
+import styles from "./page.module.css";
 
 const server = process.env.NEXT_PUBLIC_BACKEND;
 
@@ -188,30 +190,36 @@ export default function Exercises() {
   }, [status, session?.user?.authToken, dataUpdated, userId]);
 
   return (
-    <div id="exercises-page" className={globalStyles.functionPage}>
-      {error && <p className="text-red-500">{error}</p>}
+    <div id="exercises-page" className={styles.page}>
+      {error && <p className={styles.error}>{error}</p>}
 
-      <div className="exe-header">
-        <div className="">
-          <h1 className="page-header">Your Exercises</h1>
-          <span className="w-[100%]">
-            Total exercises logged: {exercises.length}
-          </span>
+      <div className={styles.header}>
+        <div>
+          <h1 className={`${globalStyles.pageHeader} ${styles.title}`}>
+            Your Exercises
+          </h1>
+          <span>Total exercises logged: {exercises.length}</span>
         </div>
 
-        <input
-          type="text"
-          value={inputValue}
-          id="exe-search"
-          placeholder="search exercises..."
-          className="exe-search text-[18pt] p-2 m-4"
-          onChange={handleSearch}
-        />
-        {inputValue && (
-          <button onClick={handleClearSearch} className="clear-button">
-            <IoClose className="" />
-          </button>
-        )}
+        <div className={styles.searchBox}>
+          <input
+            type="text"
+            value={inputValue}
+            id="exe-search"
+            placeholder="search exercises..."
+            className={styles.search}
+            onChange={handleSearch}
+          />
+          {inputValue && (
+            <button
+              onClick={handleClearSearch}
+              className={styles.clearSearch}
+              aria-label="Clear search"
+            >
+              <IoClose />
+            </button>
+          )}
+        </div>
       </div>
 
       <ExercisesLegend
@@ -229,12 +237,12 @@ export default function Exercises() {
       />
 
       {popupVisible && (
-        <div className="click-block">
+        <div className={popupStyles.overlay}>
           <NewExercisePopup visible={popupVisible} onClose={closeFunctions} />
         </div>
       )}
       {popupLog && (
-        <div className="click-block">
+        <div className={popupStyles.overlay}>
           <LogWorkoutPopup
             visible={popupLog}
             exeId={logExeId}

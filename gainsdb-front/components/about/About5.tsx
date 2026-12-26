@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { robotoSlab } from "@/lib/fonts";
+
+import styles from "./About.module.css";
 
 interface Props {
   isMobile: boolean;
@@ -8,41 +9,28 @@ interface Props {
 
 export default function About3({ isMobile }: Props) {
   return (
-    <div id="p5" className="about-section">
-      <div className="body">
+    <div className={`${styles.section} ${styles.showcase}`}>
+      <div className={styles.showcaseBody}>
         <p>
-          <span className="p-lead">This project showcases</span> my full-stack
+          <span className={styles.lead}>This project showcases</span> my full-stack
           development skills, including building a modern, interactive UI,``
           designing RESTful APIs, and implementing secure authentication and
           database management.
         </p>
-        <p>
+        <p className={styles.contact}>
           Check out my other projects or drop me a message at
           <Link
             href="https://divs4u.com"
             target="_blank"
             rel="noopener noreferrer"
-            className={`
-                            ${robotoSlab.className} 
-                            flex
-                            items-center
-                            hover:text-blue-300
-                            hover:underline
-                            text-white
-                            font-semibold
-                            text-[16pt]
-                            sm:text-[18pt]
-                            md:text-[20pt]
-                            lg:text-[22pt]
-                            xl:text-[24pt]
-                        `}
+            className={styles.contactLink}
           >
             Divs4U
           </Link>
         </p>
       </div>
-      <div className="nav-arrow" id="right">
-        <span className="nav-text">5/5</span>
+      <div className={styles.pageNumber}>
+        <span className={styles.pageNumberText}>5/5</span>
       </div>
     </div>
   );

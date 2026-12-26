@@ -5,6 +5,8 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { profile } from "console";
 
+import globalStyles from "@/styles/globalStyles.module.css";
+
 
 
 export default function Profile() {
@@ -65,7 +67,7 @@ export default function Profile() {
 
 
             <div className="page-header-container">
-                <h1 className="page-header">Profile</h1>
+                <h1 className={globalStyles.pageHeader}>Profile</h1>
             </div>
 
 

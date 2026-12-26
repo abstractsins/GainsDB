@@ -55,6 +55,17 @@
   font-size: 11pt;
 }
 
+.menuButton {
+  margin-right: 1.5rem;
+  padding: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menuButton:active {
+  background-color: gray;
+}
+
 .menuIcon {
   font-size: 20pt;
 }

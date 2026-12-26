@@ -1,7 +1,9 @@
 import { DateObj } from "@/types/types";
 
 import { toTitleCase } from "@/utils/utils";
-import { ReactEventHandler } from "react";
+
+import categoryStyles from "@/styles/categoryStyles.module.css";
+import styles from "./WorkoutCardGlance.module.css";
 
 interface Props {
   exercises: DateObj;
@@ -10,13 +12,13 @@ interface Props {
 
 export default function WorkoutCardGlance({ exercises, clickHandler }: Props) {
   return (
-    <div className="workout-card-glance-body">
-      <ul>
+    <div className={styles.body}>
+      <ul className={styles.exerciseList}>
         {exercises.exercises.map((exe, index) => {
           return (
             <li
               key={index}
-              className={`glance-exe ${exe[1]}`}
+              className={`${styles.exercise} ${categoryStyles[exe[1]] ?? ""} ${styles[exe[1]] ?? ""}`}
               onClick={clickHandler}
             >
               {toTitleCase(exe[0])}

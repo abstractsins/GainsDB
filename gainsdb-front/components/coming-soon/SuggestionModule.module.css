@@ -1,0 +1,42 @@
+.suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(100%, 720px);
+  height: auto;
+  margin: 0;
+  padding: 20px;
+  background-color: rgb(17, 24, 39);
+  border-radius: 10px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--oswald);
+  font-size: 18pt;
+}
+
+@media (max-width: 1320px) {
+  .suggestions {
+    min-width: 568px;
+  }
+}
+
+@media (max-width: 640px) {
+  .suggestions {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+    max-height: 1000px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 512px) {
+  .title {
+    font-size: 14pt;
+  }
+}

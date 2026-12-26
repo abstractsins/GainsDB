@@ -12,7 +12,6 @@ export const useHistoryState = () => {
     setTimeframe(e.target.value);
     setHRTimeframe(HRTime(e.target.value));
     setPage(1);
-    document.querySelectorAll(".exercises-legend-filter").forEach(el => el.classList.remove("active"));
     setActiveCategoryWorkouts(null);
     setIsCatFiltered(false);
   };

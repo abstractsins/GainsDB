@@ -1,0 +1,65 @@
+.title {
+  display: inline-flex;
+  margin-right: 30px;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+}
+
+/* Timeframe filter */
+
+.timeframeFilter {
+  margin: 30px 0 10px 0;
+}
+
+.timeframeLabel {
+  margin: 10px 10px 10px 0;
+}
+
+.timeframeSelect {
+  padding: 0.5rem;
+  background-color: rgb(31, 41, 55);
+  color: white;
+  border-radius: 0.25rem;
+}
+
+.timeframeSummary {
+  margin: 10px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 1100px) {
+  .pageHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* "div" makes these win over the shared page padding in globalStyles */
+@media (max-width: 748px) {
+  div.historyPage {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* Bottom space keeps the pagination clear of the fixed footer */
+@media (max-width: 580px) {
+  div.historyPage {
+    padding-right: 10px;
+    padding-bottom: 150px;
+    padding-left: 10px;
+  }
+}
+
+@media (max-width: 512px) {
+  .timeframeSummary {
+    display: block;
+    margin: 20px 0 0 0;
+  }
+}

@@ -1,0 +1,23 @@
+/* Exercise category colours. Use as categoryStyles[category]. */
+
+.upper-body {
+  background-color: var(--upper-body);
+}
+
+.lower-body {
+  background-color: var(--lower-body);
+}
+
+.core {
+  background-color: var(--core);
+  color: black;
+}
+
+.cardio {
+  background-color: var(--cardio);
+  color: black;
+}
+
+.other {
+  background-color: var(--other);
+}

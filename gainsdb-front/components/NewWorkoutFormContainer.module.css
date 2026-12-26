@@ -56,3 +56,51 @@
   background-position: right 10px center;
   background-size: 22pt;
 }
+
+/* Rows: stacked form (.row), and the one-line form on very wide screens (.wideRow) */
+
+.row {
+  display: flex;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.weightAndReps {
+  justify-content: space-between;
+}
+
+.submitRow {
+  justify-content: center;
+}
+
+.wideRow {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.newWorkoutField.weight {
+  width: 250px;
+}
+
+.newWorkoutField.reps {
+  width: 125px;
+}
+
+@media (min-width: 1700px) {
+  .newWorkoutField.reps {
+    width: 200px;
+  }
+}
+
+@media (max-width: 512px) {
+  .row {
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+
+  .dropdown option {
+    font-size: 12pt;
+  }
+}

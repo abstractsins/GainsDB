@@ -1,0 +1,20 @@
+.footer {
+  display: flex;
+  margin-top: auto;
+}
+
+.signature {
+  font-family: monospace;
+  font-size: 16pt;
+}
+
+/* Bottom space keeps the signature clear of the fixed footer */
+@media (max-width: 512px) {
+  .footer {
+    padding-bottom: 100px;
+  }
+
+  .signature {
+    font-size: 12pt;
+  }
+}

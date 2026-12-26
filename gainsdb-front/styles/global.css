@@ -7,6 +7,13 @@ main {
   height: 100%;
 }
 
+/* Clears the fixed mobile navbar. Same breakpoint as MobileContext. */
+@media (max-width: 768px) {
+  main {
+    padding-top: 3rem;
+  }
+}
+
 ::-webkit-scrollbar {
   display: none;
 }

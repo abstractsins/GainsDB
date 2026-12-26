@@ -13,3 +13,9 @@ h1.pageHeader {
   font-size: 28pt;
   font-family: var(--oswald);
 }
+
+@media (max-width: 512px) {
+  h1.pageHeader {
+    font-size: 1.75rem;
+  }
+}

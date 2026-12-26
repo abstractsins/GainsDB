@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useSession } from "next-auth/react";
 
+import styles from "./SuggestionForm.module.css";
 
 interface SuggestionForm {
     date: Date | null;
@@ -94,10 +95,10 @@ export default function SuggestionForm({onSubmission}: Props) {
     }
 
     return (
-        <form className="suggestion-form" onSubmit={submissionHandler}>
-            <div className="suggestion-form-row">
+        <form className={styles.form} onSubmit={submissionHandler}>
+            <div className={styles.row}>
                 <input
-                    className="suggestion-name"
+                    className={styles.name}
                     type="text"
                     name="name"
                     placeholder="Name"
@@ -106,21 +107,21 @@ export default function SuggestionForm({onSubmission}: Props) {
                     onChange={handleChange}
                 />
                 <input
-                    className={`submit ${validForm ? 'valid' : ''}`}
+                    className={`${styles.submit} ${validForm ? styles.valid : ''}`}
                     disabled={!validForm}
                     type="submit"
                     value="Submit"
                 />
                 <input
-                    className="clear-button"
+                    className={styles.clear}
                     type="button"
                     value="Clear"
                     onClick={clearForm}
                 />
             </div>
-            <div className="suggestion-form-row suggestion-text-row">
+            <div className={styles.row}>
                 <textarea
-                    className="suggestion-text"
+                    className={styles.text}
                     placeholder="300 character limit"
                     maxLength={300}
                     name="suggestion"

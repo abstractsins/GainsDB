@@ -1,0 +1,10 @@
+.chart {
+  padding: 15px 20px 15px 10px;
+  font-size: 10pt;
+}
+
+@media (max-width: 768px) {
+  .chart {
+    box-sizing: border-box;
+  }
+}

@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import ExeToolTip from "@/components/ExeToolTip";
+import SkeletonRows from "@/components/SkeletonRows";
+import styles from "./ExerciseVolumeChart.module.css";
 
 interface VolumeHistory {
     workout_date: string;
@@ -108,28 +110,11 @@ export default function ExerciseVolumeChart({ exerciseId }: Props) {
     // if (loading) return <p>Loading chart...</p>;
 
 
-    function SkeletonLoader() {
-        return (
-            <div className="chart-skeleton animate-pulse">
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-                <div className="skeleton-row"></div>
-            </div>
-        )
-    }
-
-
-
     return (
         <>
             {loading
-                ? <SkeletonLoader />
-                : (<ResponsiveContainer width="100%" height="100%">
+                ? <SkeletonRows count={8} />
+                : (<ResponsiveContainer className={styles.chart} width="100%" height="100%">
                     <LineChart data={dataSet}>
                         <CartesianGrid strokeDasharray="3 3" />
                         <XAxis

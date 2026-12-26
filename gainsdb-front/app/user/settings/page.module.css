@@ -1,0 +1,22 @@
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 50px;
+}
+
+.module {
+  margin: 20px 0;
+}
+
+.moduleTitle {
+  color: lightcyan;
+  text-transform: uppercase;
+}

@@ -1,0 +1,192 @@
+/* Three stacked sheets, moved by the GSAP timeline in StackAnimation.tsx */
+
+.animation {
+  position: absolute;
+  top: 70px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 10px;
+}
+
+.sheetContainer {
+  position: absolute;
+  top: 50px;
+  perspective: 500px;
+}
+
+.sheet {
+  position: relative;
+  width: 186px;
+  height: 240px;
+  padding: 15px;
+  background-image: linear-gradient(57deg, rgb(21, 21, 21), transparent);
+  border: 2px solid #fff;
+  border-radius: 5px;
+  font-size: 16pt;
+  transform-style: preserve-3d;
+}
+
+.sheetText {
+  opacity: 0;
+  transition: all 300ms;
+}
+
+.sheetIcons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 15px 10px;
+  opacity: 0;
+  transition: all 300ms;
+}
+
+.sheetIconsCentered {
+  align-items: center;
+  justify-content: center;
+}
+
+.sheetIcon {
+  font-size: 42pt;
+}
+
+.shieldIcon {
+  font-size: 55pt;
+}
+
+@media (max-width: 1530px) {
+  .sheet {
+    width: 140px;
+    height: 180px;
+    padding: 10px;
+    font-size: 12pt;
+  }
+
+  .sheetIcon {
+    font-size: 32pt;
+  }
+
+  .shieldIcon {
+    font-size: 32pt;
+  }
+}
+
+@media (max-width: 1060px) {
+  .animation {
+    top: 150px;
+    right: 25px;
+  }
+
+  .sheet {
+    width: 105px;
+    height: 135px;
+    padding: 7px;
+    font-size: 9pt;
+  }
+
+  .sheetIcon {
+    font-size: 24pt;
+  }
+
+  .shieldIcon {
+    font-size: 24pt;
+  }
+}
+
+@media (max-width: 950px) {
+  .animation {
+    top: 85px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+/* GainsDB logo on the top sheet */
+
+.logo {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  height: 90%;
+  padding-top: 20px;
+  opacity: 0;
+  transition: all 300ms;
+}
+
+.logoText {
+  font-family: var(--tourney);
+  font-size: 24pt;
+}
+
+@media (max-width: 1530px) {
+  .logoText {
+    font-size: 20pt;
+  }
+}
+
+@media (max-width: 1060px) {
+  .logoText {
+    font-size: 15pt;
+  }
+}
+
+/* Upload and download clouds */
+
+.cloudIcon {
+  position: absolute;
+  top: -65px;
+  font-size: 62pt;
+  opacity: 1;
+}
+
+@media (max-width: 1530px) {
+  .cloudIcon {
+    font-size: 52pt;
+  }
+}
+
+@media (max-width: 1060px) {
+  .cloudIcon {
+    font-size: 39pt;
+  }
+}
+
+/* States toggled from StackAnimation.tsx */
+
+.sheetText.opaque,
+.sheetIcons.opaque,
+.logo.opaque {
+  opacity: 1;
+}
+
+.cloudIcon.hidden {
+  opacity: 0;
+}
+
+.glowPulse {
+  display: inline-block;
+  animation: glow-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 var(--upper-body));
+  }
+
+  40%,
+  60% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 12px var(--upper-body));
+  }
+}

@@ -8,7 +8,7 @@ export default function Feedback() {
   return (
     <div className={globalStyles.functionPage}>
       <div className="header-container">
-        <h1 className="page-header">Leave some Feedback!</h1>
+        <h1 className={globalStyles.pageHeader}>Leave some Feedback!</h1>
       </div>
       <SuggestionModule />
     </div>

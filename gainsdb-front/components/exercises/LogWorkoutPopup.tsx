@@ -4,6 +4,7 @@ import { RiCloseLargeFill } from "react-icons/ri";
 import { useSession } from "next-auth/react";
 import { ReactHTMLElement, useState } from "react";
 import NewWorkoutFormContainer from "@/components/NewWorkoutFormContainer";
+import styles from "./ExercisePopup.module.css";
 
 interface Props {
   visible: boolean;
@@ -19,8 +20,8 @@ export default function NewExercisePopup({ visible, onClose, exeId }: Props) {
   const userId = session?.user?.id || localStorage.getItem("userId");
 
   return (
-    <div className="popup" id="new-workout-popup">
-      <h2>Log a set</h2>
+    <div className={`${styles.popup} ${styles.logWorkout}`}>
+      <h2 className={styles.logWorkoutTitle}>Log a set</h2>
       <NewWorkoutFormContainer
         onClose={onClose}
         visible={visible}
@@ -28,8 +29,7 @@ export default function NewExercisePopup({ visible, onClose, exeId }: Props) {
       />
       <button
         type="button"
-        className="popup-button"
-        id="cancel-button"
+        className={styles.closeButton}
         onClick={onClose}
       >
         <RiCloseLargeFill />

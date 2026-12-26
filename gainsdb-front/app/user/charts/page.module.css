@@ -1,0 +1,18 @@
+.comingSoon {
+  display: flex;
+  justify-content: center;
+  margin: 50px;
+  font-family: var(--tourney);
+  font-size: 4rem;
+}
+
+.imageContainer {
+  display: flex;
+  justify-content: center;
+  margin: 0 30px;
+  padding: 0 30px;
+}
+
+.image {
+  border-radius: 20px;
+}

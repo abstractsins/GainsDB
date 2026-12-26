@@ -1,0 +1,42 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 514px;
+  height: 275px;
+  margin: 15px;
+  padding: 15px;
+  background-color: var(--skeleton-gray);
+  border-radius: var(--border-radius-popup);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  height: 50px;
+}
+
+.day {
+  width: 60%;
+  height: 40px;
+  padding: 8px 0;
+  background-color: rgb(78, 78, 78);
+  border-radius: var(--border-radius-text-input);
+}
+
+/* Placeholder for an exercise tile. "li" makes it win over the real tile. */
+li.exercise {
+  height: 89px;
+  background-color: rgb(78, 78, 78);
+}
+
+.card,
+.header,
+li.exercise {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

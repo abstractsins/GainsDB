@@ -7,6 +7,9 @@ import { BsArrowLeftSquareFill, BsArrowRightSquareFill } from "react-icons/bs";
 import SuggestionLI from "@/components/coming-soon/SuggestionLI";
 import SuggestionLISkeleton from "@/components/coming-soon/SuggestionLISkeleton";
 
+// Styles
+import styles from "./SuggestionBoard.module.css";
+
 // Types
 interface Suggestion {
     id: string;
@@ -75,24 +78,24 @@ export default function SuggestionBoard({ trigger }: Props) {
     if (loading) return <p>Loading...</p>;
 
     return (
-        <div className="suggestion-board-container">
-            <div className="suggestion-board-container-header">
-                <h3>Here&#39;s what people are saying:</h3>
+        <div className={styles.container}>
+            <div className={styles.header}>
+                <h3 className={styles.title}>Here&#39;s what people are saying:</h3>
             </div>
 
-            <div className="suggestion-board">
+            <div className={styles.board}>
                 <div
-                    className="suggestion-board-track"
+                    className={styles.track}
                     style={{ transform: `translateX(-${currentIndex * 100}%)` }}
                 >
                     {loading
                         ? (
-                            <div className="suggestion-board-slide">
+                            <div className={styles.slide}>
                                 <SuggestionLISkeleton />
                             </div>
                         )
                         : (suggestions?.map((suggestion, i) => (
-                            <div key={suggestion.id || i} className="suggestion-board-slide">
+                            <div key={suggestion.id || i} className={styles.slide}>
                                 <SuggestionLI
                                     id={suggestion.id}
                                     date={suggestion.date}
@@ -105,8 +108,7 @@ export default function SuggestionBoard({ trigger }: Props) {
                 </div>
 
                 <button
-                    className={`nav-button ${isFirst ? "disabled" : ""}`}
-                    id="left"
+                    className={`${styles.navButton} ${styles.previous}`}
                     aria-label="Scroll left"
                     disabled={isFirst}
                     onClick={() => scrollToSuggestion("left")}
@@ -114,8 +116,7 @@ export default function SuggestionBoard({ trigger }: Props) {
                     <BsArrowLeftSquareFill />
                 </button>
                 <button
-                    className={`nav-button ${isLast ? "disabled" : ""}`}
-                    id="right"
+                    className={`${styles.navButton} ${styles.next}`}
                     aria-label="Scroll right"
                     disabled={isLast}
                     onClick={() => scrollToSuggestion("right")}

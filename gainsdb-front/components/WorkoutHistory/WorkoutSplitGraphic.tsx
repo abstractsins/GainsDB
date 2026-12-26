@@ -1,3 +1,6 @@
+import categoryStyles from "@/styles/categoryStyles.module.css";
+import styles from "./WorkoutSplitGraphic.module.css";
+
 interface Props {
   exercises: [string, string][];
 }
@@ -44,9 +47,9 @@ export default function WorkoutSplitGraphic({ exercises }: Props) {
     .join(", ");
 
   return (
-    <div className="workout-split-container" title={splitSummary}>
+    <div className={styles.container} title={splitSummary}>
       <div
-        className="workout-split-bar"
+        className={styles.bar}
         role="img"
         aria-label={`Workout category split: ${splitSummary}`}
       >
@@ -58,7 +61,7 @@ export default function WorkoutSplitGraphic({ exercises }: Props) {
           return (
             <div
               key={category}
-              className={`workout-split-segment ${category}`}
+              className={`${styles.segment} ${categoryStyles[category]}`}
               style={{ width: `${widthPercent}%` }}
               title={`${CATEGORY_LABELS[category]}: ${count}`}
             />

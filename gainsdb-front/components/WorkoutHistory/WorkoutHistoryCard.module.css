@@ -1,0 +1,51 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 514px;
+  height: 275px;
+  margin: 15px;
+  padding: 15px;
+  overflow: hidden;
+  background-color: var(--darkGray);
+  border-radius: var(--border-radius-popup);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.day {
+  font-family: var(--oswald);
+  font-size: 24pt;
+}
+
+/* Mobile: cards are only as tall as their content */
+@media (max-width: 768px) {
+  .card {
+    height: auto;
+  }
+}
+
+@media (max-width: 748px) {
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin: 12px 0;
+  }
+}
+
+@media (max-width: 580px) {
+  .card {
+    margin: 15px 8px;
+  }
+}
+
+@media (max-width: 512px) {
+  .day {
+    font-size: 20pt;
+  }
+}

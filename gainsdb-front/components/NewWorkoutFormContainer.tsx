@@ -172,7 +172,7 @@ export default function NewWorkoutFormContainer({
     <div className={styles.newWorkoutFormWrapper}>
       {screenSize === ScreenSize.XXLarge && (
         <form onSubmit={handleSubmit} className={styles.newSetForm}>
-          <div className="form-xxl-row">
+          <div className={styles.wideRow}>
             <input
               className={styles.newWorkoutField}
               type="date"
@@ -193,20 +193,18 @@ export default function NewWorkoutFormContainer({
             />
 
             <input
-              className={styles.newWorkoutField}
+              className={`${styles.newWorkoutField} ${styles.weight}`}
               type="number"
               name="weight"
-              id="input-weight"
               placeholder="Weight (lb)"
               value={formData.weight}
               onChange={handleChange}
               required
             />
             <input
-              className={styles.newWorkoutField}
+              className={`${styles.newWorkoutField} ${styles.reps}`}
               type="number"
               name="reps"
-              id="input-reps"
               placeholder="Reps"
               value={formData.reps}
               onChange={handleChange}
@@ -214,7 +212,7 @@ export default function NewWorkoutFormContainer({
             />
           </div>
 
-          <div className="form-xxl-row">
+          <div className={styles.wideRow}>
             <button
               className={`${validForm && !waiting ? "active" : ""} ${buttonStyles.submitButton}`}
               type="submit"
@@ -228,7 +226,7 @@ export default function NewWorkoutFormContainer({
 
       {screenSize !== ScreenSize.XXLarge && (
         <form onSubmit={handleSubmit} className={styles.newSetForm}>
-          <div className="form-xl-row">
+          <div className={styles.row}>
             <input
               className={styles.newWorkoutField}
               type="date"
@@ -239,7 +237,7 @@ export default function NewWorkoutFormContainer({
             />
           </div>
 
-          <div className="form-xl-row">
+          <div className={styles.row}>
             <ExercisesList
               name="exercise"
               value={exerciseName || formData.exercise}
@@ -251,12 +249,11 @@ export default function NewWorkoutFormContainer({
             />
           </div>
 
-          <div className="form-xl-row" id="weight-reps">
+          <div className={`${styles.row} ${styles.weightAndReps}`}>
             <input
-              className={styles.newWorkoutField}
+              className={`${styles.newWorkoutField} ${styles.weight}`}
               type="number"
               name="weight"
-              id="input-weight"
               placeholder="Weight (lb)"
               min="1"
               value={formData.weight}
@@ -264,10 +261,9 @@ export default function NewWorkoutFormContainer({
               required
             />
             <input
-              className={styles.newWorkoutField}
+              className={`${styles.newWorkoutField} ${styles.reps}`}
               type="number"
               name="reps"
-              id="input-reps"
               placeholder="Reps"
               min="1"
               value={formData.reps}
@@ -276,7 +272,7 @@ export default function NewWorkoutFormContainer({
             />
           </div>
 
-          <div className="form-xl-row" id="footer">
+          <div className={`${styles.row} ${styles.submitRow}`}>
             <button
               className={`${validForm && !waiting ? "active" : ""} ${buttonStyles.submitButton}`}
               type="submit"

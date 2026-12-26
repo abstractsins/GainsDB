@@ -1,9 +1,10 @@
 import ExerciseCard from "./ExerciseCard";
+import styles from "./ExerciseCards.module.css";
 
 export default function ExercisesLoading() {
     return (
         <>
-            <ul className="exercises-ul skeleton">
+            <ul className={`${styles.list} ${styles.loading}`}>
                 <ExerciseCard
                     key={1}
                     exercise={null}

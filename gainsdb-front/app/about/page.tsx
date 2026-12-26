@@ -12,6 +12,8 @@ import About5 from "@/components/about/About5";
 import DownArrows from "@/components/about/DownArrows";
 import UpArrows from "@/components/about/UpArrows";
 
+import styles from "./page.module.css";
+
 export default function About() {
   const [width, setWidth] = useState<number>(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -180,29 +182,29 @@ export default function About() {
   }, []);
 
   return (
-    <div ref={pageRef} id="about-page" className="about-page-vertical">
+    <div ref={pageRef} id="about-page" className={styles.page}>
       {/* Parallax Background */}
-      <div ref={parallaxBgRef} className="parallax-bg"></div>
+      <div ref={parallaxBgRef} className={styles.background}></div>
 
       {/* Content */}
-      <div className="about-track">
-        <div className="about-section-container" id="about-section-container-1">
+      <div className={styles.track}>
+        <div className={styles.sectionContainer} id="about-section-container-1">
           <About1 isMobile={isMobile} width={width} />
         </div>
 
-        <div className="about-section-container" id="about-section-container-2">
+        <div className={styles.sectionContainer} id="about-section-container-2">
           <About2 isMobile={isMobile} width={width} />
         </div>
 
-        <div className="about-section-container" id="about-section-container-3">
+        <div className={styles.sectionContainer} id="about-section-container-3">
           <About3 isMobile={isMobile} width={width} />
         </div>
 
-        <div className="about-section-container" id="about-section-container-4">
+        <div className={styles.sectionContainer} id="about-section-container-4">
           <About4 isMobile={isMobile} width={width} />
         </div>
 
-        <div className="about-section-container" id="about-section-container-5">
+        <div className={styles.sectionContainer} id="about-section-container-5">
           <About5 isMobile={isMobile} width={width} />
         </div>
       </div>

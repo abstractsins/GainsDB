@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import ExerciseCard from "./ExerciseCard";
 import { ExerciseCard as ExerciseCardType } from "@/types/types";
 import ExercisesLoading from "./ExercisesLoading";
+import cardStyles from "./ExerciseCard.module.css";
+import styles from "./ExerciseCards.module.css";
 
 interface Props {
   loading: boolean;
@@ -33,14 +35,14 @@ const ExerciseList: React.FC<Props> = ({
       {loading ? (
         <ExercisesLoading />
       ) : (
-        <ul className="exercises-ul">
+        <ul className={styles.list}>
           {/* New Exercise Button */}
           <li
-            className="exercise-card"
+            className={`${cardStyles.card} ${styles.addCard}`}
             id="add-exercise-card"
             onClick={onNewExercise}
           >
-            <h2 className="new-exercise-button-header">Add Exercise</h2>
+            <h2 className={styles.addTitle}>Add Exercise</h2>
           </li>
 
           {/* Exercise List */}

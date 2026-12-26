@@ -1,0 +1,62 @@
+.suggestion {
+  display: flex;
+  flex-direction: column;
+  justify-self: center;
+  width: 90%;
+  min-width: 0;
+  height: 170px;
+  margin: 0;
+  padding: 20px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background-color: var(--black);
+  border-radius: 10px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.username {
+  min-width: 0;
+  overflow: hidden;
+  color: lightcyan;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.date {
+  flex-shrink: 0;
+  color: lightgray;
+  font-size: 10pt;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .suggestion {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+    min-height: 100px;
+    padding: 10px;
+  }
+}
+
+/* Loading placeholder */
+
+.suggestion.skeleton {
+  background-color: var(--skeleton-gray);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

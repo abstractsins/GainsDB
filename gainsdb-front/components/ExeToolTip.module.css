@@ -1,0 +1,10 @@
+.tooltip {
+  padding: 10px;
+  background-color: lightgray;
+  border-radius: var(--border-radius-popup);
+  color: black;
+}
+
+.volume {
+  color: darkblue;
+}

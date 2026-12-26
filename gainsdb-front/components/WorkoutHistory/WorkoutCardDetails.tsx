@@ -5,6 +5,9 @@ import { RiCloseFill } from "react-icons/ri";
 import { SetArr } from "@/types/types";
 import { useEffect } from "react";
 
+import categoryStyles from "@/styles/categoryStyles.module.css";
+import styles from "./WorkoutCardDetails.module.css";
+
 interface Props {
   exerciseName: string | null;
   exerciseData: SetArr | null;
@@ -22,19 +25,29 @@ export default function WorkoutCardDetails({
     console.log("WorkoutCardDetails received new exerciseData:", exerciseData);
   }, [exerciseData]);
 
+  // No category means it's shown inside an exercise card
+  const variantStyles =
+    exerciseCategory === null
+      ? styles.embedded
+      : (categoryStyles[exerciseCategory] ?? "");
+  const hasDarkText =
+    exerciseCategory === "core" || exerciseCategory === "cardio";
+
   return (
-    <div className={`workout-card-details-body ${exerciseCategory}`}>
+    <div
+      className={`${styles.details} ${variantStyles} ${hasDarkText ? styles.darkText : ""}`}
+    >
       {exerciseCategory !== null && (
-        <span className="exercise-name">
+        <span className={styles.exerciseName}>
           {" "}
           {toTitleCase(exerciseName || undefined)}{" "}
         </span>
       )}
-      <button type="button" id="cancel-button" onClick={onClose}>
+      <button type="button" className={styles.closeButton} onClick={onClose}>
         <RiCloseFill />
       </button>
       {/* <button onClick={onClose}>close</button> */}
-      <ul className="workout-detail-exercise-sets">
+      <ul className={styles.sets}>
         {exerciseData?.map((set) => {
           const order = set[0];
           const weight = set[1];
@@ -43,8 +56,8 @@ export default function WorkoutCardDetails({
           const repUnit = ` rep${set[2] != 1 ? "s" : ""}`;
 
           return (
-            <li className="set" key={order}>
-              <span className="set-order">
+            <li className={styles.set} key={order}>
+              <span className={styles.setOrder}>
                 {order +
                   (order == 1
                     ? "st"
@@ -55,11 +68,11 @@ export default function WorkoutCardDetails({
                         : "th")}
                 :
               </span>
-              <span className="set-weight">{Number(weight)}</span>
-              <span className="unit">{weightUnit}</span>
-              <span className="x">x</span>
-              <span className="set-reps">{reps}</span>
-              <span className="unit">{repUnit}</span>
+              <span className={styles.setValue}>{Number(weight)}</span>
+              <span className={styles.unit}>{weightUnit}</span>
+              <span className={styles.times}>x</span>
+              <span className={styles.setValue}>{reps}</span>
+              <span className={styles.unit}>{repUnit}</span>
             </li>
           );
         })}

@@ -1,5 +1,7 @@
 import React from "react";
 
+import styles from "./Pagination.module.css";
+
 interface PaginationProps {
   page: number;
   totalPages: number;
@@ -10,19 +12,19 @@ const Pagination: React.FC<PaginationProps> = ({ page, totalPages, setPage }) =>
   if (totalPages <= 1) return null;
 
   return (
-    <div className="flex gap-2 mt-4 justify-center">
+    <div className={styles.pagination}>
       <button
         disabled={page === 1}
         onClick={() => setPage(page - 1)}
-        className="pagination bg-gray-600 text-white px-3 py-1 rounded disabled:opacity-50"
+        className={styles.pageButton}
       >
         Previous
       </button>
-      <span className="nav-readout text-white">Page {page} of {totalPages}</span>
+      <span className={styles.pageReadout}>Page {page} of {totalPages}</span>
       <button
         disabled={page === totalPages}
         onClick={() => setPage(page + 1)}
-        className="pagination bg-gray-600 text-white px-3 py-1 rounded disabled:opacity-50"
+        className={styles.pageButton}
       >
         Next
       </button>
