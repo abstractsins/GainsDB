@@ -9,6 +9,7 @@ import exerciseRoutes from "../routes/exerciseRoutes.js";
 import dashboardRoutes from "../routes/dashboardRoutes.js";
 import profileRoutes from "../routes/profileRoutes.js";
 import suggestionRoutes from "../routes/suggestionRoutes.js";
+import bodyWeightRoutes from "../routes/bodyWeightRoutes.js";
 
 dotenv.config();
 
@@ -96,6 +97,7 @@ app.use("/api/user", [
   exerciseRoutes,
   dashboardRoutes,
   profileRoutes,
+  bodyWeightRoutes,
 ]);
 
 //* Test Route

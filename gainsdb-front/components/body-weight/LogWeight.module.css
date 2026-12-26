@@ -32,3 +32,18 @@
 button.submit {
   margin: 0;
 }
+
+.status {
+  margin: 0;
+  color: var(--green-1);
+  text-align: center;
+}
+
+/* Takes no space until there is something to say */
+.status:empty {
+  display: none;
+}
+
+.status.error {
+  color: var(--red-1);
+}

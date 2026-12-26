@@ -29,6 +29,7 @@ export enum Endpoints {
   VerifyToken = api + "/verify-token",
   Login = api + "/login",
   Register = api + "/register",
+  BodyWeight = api + "/user/weight",
 }
 
 export interface RegistrationRequestDTO extends LoginRequestDTO {

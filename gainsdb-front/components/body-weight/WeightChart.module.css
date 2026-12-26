@@ -1,0 +1,13 @@
+/* Fills the rest of its section. The chart itself is taken out of the flow so
+   it can shrink again when the window does. */
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 180px;
+  font-size: 0.8rem;
+}
+
+.chart > div {
+  position: absolute;
+  inset: 0;
+}

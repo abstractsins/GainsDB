@@ -1,21 +1,21 @@
-import { useState } from "react";
-
 import { WeightUnits } from "@/constants/weightsAndMeasures";
+import { BodyWeightEntry, formatDay } from "@/utils/bodyWeight";
 
-import pageStyles from "@/app/user/body-weight/page.module.css";
 import styles from "./CurrentWeight.module.css";
 
-export default function CurrentWeight() {
-  const [currentBodyWeight, setCurrentBodyWeight] = useState<number>();
-  const [bodyWeightUnits, setBodyWeightUnits] = useState(WeightUnits.lbs);
+interface Props {
+  entry?: BodyWeightEntry;
+}
 
+export default function CurrentWeight({ entry }: Props) {
   return (
-    <>
-      <h2 className={pageStyles.sectionHeader}>Current Body Weight</h2>
-
+    <div className={styles.current}>
       <span className={styles.value}>
-        {currentBodyWeight ?? "--"} {bodyWeightUnits}
+        {entry?.weightLbs ?? "--"} {WeightUnits.lbs}
       </span>
-    </>
+      {entry && (
+        <span className={styles.date}>{formatDay(entry.loggedAt)}</span>
+      )}
+    </div>
   );
 }
