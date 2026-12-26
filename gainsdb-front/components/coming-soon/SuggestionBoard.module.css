@@ -1,11 +1,11 @@
 .container {
   position: relative;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
+  gap: 1.25rem;
   width: 100%;
-  padding: 0;
+  padding-bottom: 3.5rem; /* room for the arrows, which sit below the slide */
   overflow: hidden;
 }
 
@@ -15,13 +15,22 @@
 }
 
 .title {
-  margin: 10px 0;
+  margin: 0;
+  font-family: var(--oswald);
+  font-size: 1.75rem;
 }
 
-@media (max-width: 640px) {
-  /* Room for the arrows, which sit below the slide */
+@media (max-width: 768px) {
   .container {
+    flex: none;
+    gap: 0;
     padding-bottom: 2.75rem;
+  }
+
+  .title {
+    margin: 10px 0;
+    font-family: inherit;
+    font-size: 1.17em;
   }
 }
 
@@ -29,6 +38,7 @@
 
 .board {
   display: flex;
+  flex: 1;
   width: 100%;
   overflow: hidden;
 }
@@ -44,22 +54,11 @@
   flex: 0 0 100%;
   box-sizing: border-box;
   min-width: 100%;
-  padding: 0 2.75rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .board {
     max-height: 500px;
-  }
-
-  .track {
-    flex-direction: row;
-    align-items: stretch;
-  }
-
-  .slide {
-    padding-right: 0;
-    padding-left: 0;
   }
 }
 
@@ -67,7 +66,7 @@
 
 .navButton {
   position: absolute;
-  top: 50%;
+  bottom: 4px; /* leaves room for the focus outline */
   z-index: 2;
   display: flex;
   padding: 0;
@@ -76,16 +75,15 @@
   border-radius: 4px;
   color: whitesmoke;
   cursor: pointer;
-  font-size: 1.75rem; /* sets the size of the square icon */
-  transform: translateY(-50%);
+  font-size: 2.25rem; /* sets the size of the square icon */
 }
 
 .previous {
-  left: 10px;
+  left: 4px;
 }
 
 .next {
-  right: 10px;
+  right: 4px;
 }
 
 .navButton:active {
@@ -102,11 +100,9 @@
   cursor: default;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .navButton {
-    top: auto;
-    bottom: 4px; /* leaves room for the focus outline */
-    transform: none;
+    font-size: 1.75rem;
   }
 
   .previous {

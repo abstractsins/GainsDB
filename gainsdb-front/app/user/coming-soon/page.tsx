@@ -14,7 +14,7 @@ export default function ComingSoon() {
     >
       <div className="header-container">
         <h1 className={globalStyles.pageHeader}>Coming Soon!</h1>
-        <span>
+        <span className={styles.intro}>
           Check out some of the features to be added in future versions
         </span>
       </div>

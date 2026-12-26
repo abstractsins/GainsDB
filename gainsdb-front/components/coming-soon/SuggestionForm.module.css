@@ -1,27 +1,24 @@
-/* Desktop: name and buttons in one row, with the message below.
-   Mobile: name, message, then the two buttons side by side. */
+/* Name, message, then the two buttons side by side. The message takes the
+   height that's left in the panel. */
 
 .form {
   display: grid;
+  flex: 1;
   grid-template-areas:
-    "name submit clear"
-    "text text   text";
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 0.75rem;
+    "name   name"
+    "text   text"
+    "submit clear";
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 2fr 1fr;
+  align-items: stretch;
+  gap: 1rem;
   width: 100%;
-  padding: 0.5rem 0;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .form {
-    grid-template-areas:
-      "name   name"
-      "text   text"
-      "submit clear";
-    grid-template-columns: 2fr 1fr;
+    flex: none;
     gap: 0.5rem;
-    padding: 0;
   }
 }
 
@@ -33,27 +30,29 @@
   width: 100%;
   min-width: 0;
   margin: 0;
-  padding: 10px;
+  padding: 0.875rem 1rem;
   border-radius: 10px;
   color: white;
+  font-size: 1.125rem;
 }
 
 .text {
   grid-area: text;
   box-sizing: border-box;
   width: 100%;
-  height: 162px;
-  min-height: 90px;
+  height: 100%;
+  min-height: 240px;
   margin: 0;
-  padding: 10px;
+  padding: 0.875rem 1rem;
   border-radius: 10px;
   color: white;
   font-family: inherit;
-  font-size: 1rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
   resize: vertical;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .name {
     padding: 8px 10px;
     font-size: 1rem;
@@ -61,6 +60,10 @@
 
   .text {
     height: 100px;
+    min-height: 90px;
+    padding: 10px;
+    font-size: 1rem;
+    line-height: normal;
   }
 }
 
@@ -68,8 +71,10 @@
 
 .submit {
   grid-area: submit;
-  min-width: 110px;
-  height: 48px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
   margin: 0;
   padding: 10px;
   background-color: lightgray;
@@ -83,9 +88,10 @@
 
 .clear {
   grid-area: clear;
-  width: 100px;
-  min-width: 110px;
-  height: 48px;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 52px;
   margin: 0;
   padding: 10px;
   background-color: lightblue;
@@ -122,12 +128,9 @@
   outline: none;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .submit,
   .clear {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
     height: 40px;
     font-size: 1rem;
   }

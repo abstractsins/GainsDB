@@ -10,12 +10,13 @@ export default function SuggestionModule() {
 
     return (
         <div className={styles.suggestions}>
+            <section className={styles.panel}>
+                <h2 className={styles.title}>Have a suggestion or comment?</h2>
+                <SuggestionForm onSubmission={refreshSuggestions}/>
+            </section>
 
-            <h2 className={styles.title}>Have a suggestion or comment?</h2>
-
-            <SuggestionForm onSubmission={refreshSuggestions}/>
-
-            <SuggestionBoard trigger={refresh}/>
-
+            <section className={styles.panel}>
+                <SuggestionBoard trigger={refresh}/>
+            </section>
         </div>)
 }

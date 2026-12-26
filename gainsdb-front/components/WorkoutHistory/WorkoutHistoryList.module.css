@@ -1,19 +1,17 @@
 .workoutList {
   display: flex;
   flex-wrap: wrap;
+  gap: 30px;
   max-width: 100%;
-}
-
-@media (max-width: 760px) {
-  .workoutList {
-    padding: 0;
-  }
+  margin: 15px 0;
+  padding: 0;
 }
 
 @media (max-width: 748px) {
   .workoutList {
     box-sizing: border-box;
     justify-content: center;
+    gap: 0; /* the cards have margins instead */
     width: 100%;
     margin: 0;
   }

@@ -1,6 +1,6 @@
 .dashboardContainer {
   display: flex;
-  height: 100%;
+  min-height: 100%; /* grows with the page, so the side nav does too */
 }
 
 @media (max-width: 768px) {

@@ -4,7 +4,7 @@
   flex-direction: column;
   width: 514px;
   height: 275px;
-  margin: 15px;
+  margin: 0;
   padding: 15px;
   overflow: hidden;
   background-color: var(--darkGray);

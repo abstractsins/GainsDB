@@ -3,7 +3,7 @@
   flex-direction: column;
   width: 514px;
   height: 275px;
-  margin: 15px;
+  margin: 0;
   padding: 15px;
   background-color: var(--skeleton-gray);
   border-radius: var(--border-radius-popup);
@@ -33,6 +33,14 @@ li.exercise {
 .header,
 li.exercise {
   animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (max-width: 748px) {
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 12px 0;
+  }
 }
 
 @keyframes pulse {
