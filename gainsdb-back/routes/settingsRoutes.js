@@ -1,10 +1,11 @@
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
+import requireSameUser from "../middleware/requireSameUser.js";
 import prisma from "../src/prisma.js";
 
 const router = express.Router();
 
-router.get("/:id/preferences", authMiddleware, async (req, res) => {
+router.get("/:id/preferences", authMiddleware, requireSameUser, async (req, res) => {
   const { id } = req.params;
   console.log(`Fetching settings for user ${id}`);
 

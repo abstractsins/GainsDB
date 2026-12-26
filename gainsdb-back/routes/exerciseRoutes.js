@@ -1,5 +1,6 @@
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
+import requireSameUser from "../middleware/requireSameUser.js";
 import prisma from "../src/prisma.js";
 import exerciseCategorizer from "../utils/exerciseCatagories.js";
 
@@ -29,7 +30,7 @@ const formatDateKey = (date) => {
 };
 
 //* Fetch exercises
-router.get("/:userId/exercises", authMiddleware, async (req, res) => {
+router.get("/:userId/exercises", authMiddleware, requireSameUser, async (req, res) => {
   const { userId } = req.params;
   console.log(`Fetching exercises for user ${userId}`);
 
@@ -111,6 +112,7 @@ router.get("/:userId/exercises", authMiddleware, async (req, res) => {
 router.get(
   "/:userId/exercises/:exerciseId/latest-workout",
   authMiddleware,
+  requireSameUser,
   async (req, res) => {
     try {
       const { userId, exerciseId } = req.params;
@@ -172,7 +174,7 @@ router.get(
 );
 
 //* NEW EXERCISE
-router.post("/:userId/exercises", authMiddleware, async (req, res) => {
+router.post("/:userId/exercises", authMiddleware, requireSameUser, async (req, res) => {
   const { userId } = req.params;
   const { name } = req.body;
   const normalizedExercise = normalizeExercise(name);
@@ -233,6 +235,7 @@ router.post("/:userId/exercises", authMiddleware, async (req, res) => {
 router.get(
   "/:userId/exercises/:exerciseId/volume-history",
   authMiddleware,
+  requireSameUser,
   async (req, res) => {
     try {
       const { userId, exerciseId } = req.params;

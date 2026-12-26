@@ -1,5 +1,6 @@
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
+import requireSameUser from "../middleware/requireSameUser.js";
 import prisma from "../src/prisma.js";
 import workoutProcessing from "../utils/workoutProcessing.js";
 
@@ -56,7 +57,7 @@ const paginateWorkoutsObj = (workoutsObj, page, limit) => {
   return paged;
 };
 
-router.get("/:userId/history", authMiddleware, async (req, res) => {
+router.get("/:userId/history", authMiddleware, requireSameUser, async (req, res) => {
   console.log(`:userId/history get request`);
   const { userId } = req.params;
   const timeframe = req.query.timeframe || "all";
@@ -151,7 +152,7 @@ router.get("/:userId/history", authMiddleware, async (req, res) => {
   }
 });
 
-router.post("/:userId/log-workout", authMiddleware, async (req, res) => {
+router.post("/:userId/log-workout", authMiddleware, requireSameUser, async (req, res) => {
   console.log("post attempt");
   const { userId } = req.params;
   const { workoutDate, exercise, weight, reps } = req.body;

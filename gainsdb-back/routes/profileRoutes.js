@@ -1,12 +1,21 @@
 import bcrypt from "bcryptjs";
 import express from "express";
 import authMiddleware from "../middleware/authMiddleware.js";
+import requireSameUser from "../middleware/requireSameUser.js";
 import prisma from "../src/prisma.js";
 
 const router = express.Router();
 
+// What may be sent back to the browser. Never the password hash.
+const PUBLIC_USER_FIELDS = {
+  id: true,
+  username: true,
+  custom_name: true,
+  created_on: true,
+};
+
 //* Get Profile info
-router.get("/:id/profile", authMiddleware, async (req, res) => {
+router.get("/:id/profile", authMiddleware, requireSameUser, async (req, res) => {
   const { id } = req.params;
   console.log(`Fetching profile data for user ${id}`);
 
@@ -63,6 +72,7 @@ router.post("/:id/custom-name", authMiddleware, async (req, res) => {
       where: {
         id: Number(id),
       },
+      select: PUBLIC_USER_FIELDS,
     });
 
     res.json({ message: "Custom name updated successfully dude!", user });
@@ -106,6 +116,7 @@ router.post("/:id/username", authMiddleware, async (req, res) => {
       where: {
         id: Number(id),
       },
+      select: PUBLIC_USER_FIELDS,
     });
 
     res.json({ message: "You now have a new username!", user });
@@ -156,6 +167,7 @@ router.post("/:id/password", authMiddleware, async (req, res) => {
       where: {
         id: Number(id),
       },
+      select: PUBLIC_USER_FIELDS,
     });
 
     res.json({ message: "Use your new password responsibly!", user });

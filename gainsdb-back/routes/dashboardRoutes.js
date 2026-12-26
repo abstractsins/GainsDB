@@ -1,6 +1,7 @@
 import express from "express";
 import prismaClientPkg from "@prisma/client";
 import authMiddleware from "../middleware/authMiddleware.js";
+import requireSameUser from "../middleware/requireSameUser.js";
 import prisma from "../src/prisma.js";
 
 const { Prisma } = prismaClientPkg;
@@ -24,7 +25,7 @@ function toJsonSafe(value) {
 }
 
 //* Dashboard
-router.get("/:userId/dashboard", authMiddleware, async (req, res) => {
+router.get("/:userId/dashboard", authMiddleware, requireSameUser, async (req, res) => {
   const { userId } = req.params;
   console.log("Fetching Dashboard for user " + userId);
 
